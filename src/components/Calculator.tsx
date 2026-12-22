@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { reachGoal } from '../lib/metrica';
 import { calcObjectTypes, calcRates, materialsRatio } from '../data/calcConfig';
 
 const fmt = (n: number) => new Intl.NumberFormat('ru-RU').format(n);
@@ -223,7 +224,8 @@ export default function Calculator({ onGetEstimate }: CalculatorProps) {
 
             <button
               type="button"
-              onClick={() =>
+              onClick={() => {
+                reachGoal('calc');
                 onGetEstimate?.({
                   objectType,
                   area,
@@ -231,8 +233,8 @@ export default function Calculator({ onGetEstimate }: CalculatorProps) {
                   pricePerM: rate.price,
                   materials,
                   wishes,
-                })
-              }
+                });
+              }}
               className="btn btn-primary mt-6 w-full"
             >
               Получить точную смету →

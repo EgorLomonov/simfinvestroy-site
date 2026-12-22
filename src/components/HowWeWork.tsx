@@ -1,10 +1,10 @@
 const steps = [
-  { title: 'Заявка', text: 'Обсуждаем задачу и отвечаем на вопросы.' },
-  { title: 'Выезд', text: 'Осматриваем объект и выполняем замеры.' },
-  { title: 'Расчёт', text: 'Подготавливаем смету по этапам.' },
-  { title: 'Договор', text: 'Согласовываем условия и сроки.' },
-  { title: 'Ремонт', text: 'Выполняем работы и контролируем качество.' },
-  { title: 'Сдача', text: 'Передаём готовый объект заказчику.' },
+  { title: 'Заявка', text: 'Обсуждаем задачи и пожелания заказчика.' },
+  { title: 'Знакомство с объектом', text: 'Выезд специалиста и осмотр помещения.' },
+  { title: 'Расчёт стоимости', text: 'Подготовка сметы и согласование объёма работ.' },
+  { title: 'Договор', text: 'Фиксация условий и согласование сроков.' },
+  { title: 'Выполнение ремонта', text: 'Организация работ и контроль качества.' },
+  { title: 'Сдача объекта', text: 'Приёмка результата заказчиком.' },
 ];
 
 export default function HowWeWork() {
@@ -12,7 +12,7 @@ export default function HowWeWork() {
     <section id="process" className="py-14 md:py-20">
       <div className="container-site">
         <h2 className="mb-4 text-3xl font-extrabold md:text-4xl">
-          От первого обращения до готового результата
+          Как мы работаем
         </h2>
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -22,8 +22,8 @@ export default function HowWeWork() {
               className="rounded-card border border-line bg-white p-5"
             >
               <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-primary text-base font-bold text-white">
-                  {index + 1}
+                <span className="text-sm font-bold tracking-wider text-coffee">
+                  {String(index + 1).padStart(2, '0')}
                 </span>
                 <h3 className="text-lg font-bold text-ink">{step.title}</h3>
               </div>

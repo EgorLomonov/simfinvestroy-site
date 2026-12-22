@@ -8,8 +8,11 @@ export default function ServicesLinks() {
     <section id="services" className="py-14 md:py-20">
       <div className="container-site">
         <h2 className="mb-4 text-3xl font-extrabold md:text-4xl">
-          Что мы делаем
+          Наши услуги
         </h2>
+        <p className="mb-10 max-w-2xl text-base text-body md:text-lg">
+          Комплексные решения для жилых и коммерческих помещений.
+        </p>
 
         <div className="grid gap-5 md:grid-cols-3">
           {featured.map((service) => (

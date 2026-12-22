@@ -145,10 +145,11 @@ export default function LeadForm({ prefill }: LeadFormProps) {
       <div className="container-site">
         <div className="mx-auto max-w-2xl rounded-card border border-line bg-white p-6 shadow-card md:p-10">
           <h2 className="text-2xl font-extrabold text-ink md:text-3xl">
-            Давайте обсудим ваш ремонт
+            Расскажите о вашем ремонте
           </h2>
           <p className="mt-3 text-muted">
-            Оставьте контакты, и мы свяжемся с вами для обсуждения проекта.
+            Оставьте заявку, и мы свяжемся с вами для обсуждения проекта и
+            расчёта стоимости.
           </p>
 
           <form className="mt-8" onSubmit={handleSubmit(submit)} noValidate>
@@ -314,7 +315,8 @@ export default function LeadForm({ prefill }: LeadFormProps) {
                   role="status"
                   className="rounded-md bg-green-50 px-3 py-2 text-sm text-green-700"
                 >
-                  Заявка отправлена! Мы свяжемся с вами.
+                  Спасибо! Ваша заявка отправлена. Мы свяжемся с вами в
+                  ближайшее время.
                 </p>
               )}
 
@@ -323,7 +325,7 @@ export default function LeadForm({ prefill }: LeadFormProps) {
                 className="btn btn-primary w-full"
                 disabled={isSubmitting}
               >
-                {isSubmitting ? 'Отправка…' : 'Отправить заявку'}
+                {isSubmitting ? 'Отправка…' : 'Получить расчёт'}
               </button>
             </div>
           </form>

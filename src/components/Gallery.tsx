@@ -1,3 +1,5 @@
+import { useState } from 'react';
+
 const projects = [
   {
     id: 1,
@@ -23,31 +25,41 @@ const projects = [
 ];
 
 export default function Gallery() {
+  const [lightbox, setLightbox] = useState<number | null>(null);
+
   return (
     <section id="gallery" className="py-14 md:py-20">
       <div className="container-site">
         <h2 className="mb-4 text-3xl font-extrabold md:text-4xl">
-          Результат говорит сам за себя
+          Наши работы
         </h2>
+        <p className="mb-10 max-w-2xl text-base text-body md:text-lg">
+          Результаты, за которыми стоит качество исполнения.
+        </p>
 
         <div className="grid gap-5 md:grid-cols-3">
-          {projects.map((p) => (
+          {projects.map((p, i) => (
             <article
               key={p.id}
               className="overflow-hidden rounded-card border border-line bg-white shadow-soft"
             >
-              <div className="relative overflow-hidden">
+              <button
+                type="button"
+                onClick={() => setLightbox(i)}
+                className="group relative block w-full overflow-hidden"
+                aria-label={`Открыть фото: ${p.title}`}
+              >
                 <img
                   src={p.image}
                   alt={p.title}
                   loading="lazy"
                   decoding="async"
-                  className="h-52 w-full object-cover"
+                  className="h-52 w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <span className="absolute left-3 top-3 rounded-md bg-white/90 px-2 py-1 text-xs font-semibold text-ink">
                   DEMO
                 </span>
-              </div>
+              </button>
               <div className="p-5">
                 <h3 className="text-lg font-bold text-ink">{p.title}</h3>
                 <dl className="mt-3 space-y-1 text-sm">
@@ -72,6 +84,52 @@ export default function Gallery() {
           </a>
         </div>
       </div>
+
+      {lightbox !== null && (
+        <div
+          className="fixed inset-0 z-[1600] flex items-center justify-center bg-black/80 p-4"
+          role="dialog"
+          aria-modal="true"
+          onClick={() => setLightbox(null)}
+        >
+          <button
+            type="button"
+            aria-label="Закрыть"
+            onClick={() => setLightbox(null)}
+            className="absolute right-4 top-4 text-3xl leading-none text-white"
+          >
+            ✕
+          </button>
+          <button
+            type="button"
+            aria-label="Предыдущее"
+            onClick={(e) => {
+              e.stopPropagation();
+              setLightbox((lightbox + projects.length - 1) % projects.length);
+            }}
+            className="absolute left-3 top-1/2 -translate-y-1/2 text-4xl leading-none text-white"
+          >
+            ‹
+          </button>
+          <img
+            src={projects[lightbox].image}
+            alt={projects[lightbox].title}
+            className="max-h-[85vh] max-w-full rounded-card"
+            onClick={(e) => e.stopPropagation()}
+          />
+          <button
+            type="button"
+            aria-label="Следующее"
+            onClick={(e) => {
+              e.stopPropagation();
+              setLightbox((lightbox + 1) % projects.length);
+            }}
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-4xl leading-none text-white"
+          >
+            ›
+          </button>
+        </div>
+      )}
     </section>
   );
 }

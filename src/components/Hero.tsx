@@ -12,15 +12,15 @@ export default function Hero() {
         <div>
           <p className="mb-4 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.16em] text-primary">
             <span className="h-px w-8 bg-primary" aria-hidden="true" />
-            Квартиры · Частные дома · Коммерческие помещения
+            Квартиры • Частные дома • Коммерческие помещения
           </p>
           <h1 className="mb-5 text-[32px] font-bold leading-[1.15] md:text-5xl">
             Ремонт квартир, частных домов и коммерческих помещений в Симферополе
             и Крыму
           </h1>
           <p className="mb-8 max-w-xl text-base text-body md:text-lg">
-            Комплексный ремонт и отделка под ключ. От первого замера и расчёта
-            сметы до готового интерьера.
+            Комплексный ремонт и отделка помещений. От подготовки сметы до
+            готового интерьера.
           </p>
 
           <div className="flex flex-wrap gap-3">

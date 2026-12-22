@@ -2,19 +2,21 @@
 
 @theme {
   /* Палитра LIGHT ARCHITECTURE */
-  --color-primary: #b7a58f;
-  --color-primary-dark: #a08b71;
+  --color-primary: #c9b9a5;
+  --color-primary-dark: #b5a18b;
   --color-dark: #282828;
   --color-darker: #1f1f1f;
   --color-body: #77736d;
-  --color-accent: #b7a58f;
-  --color-light: #efece6;
+  --color-accent: #c9b9a5;
+  --color-coffee: #827467;
+  --color-light: #f1eee8;
+  --color-light-beige: #e8e1d7;
 
   --color-surface: #ffffff;
   --color-surface-soft: #faf9f6;
   --color-ink: #282828;
   --color-muted: #77736d;
-  --color-line: #e8e2d9;
+  --color-line: #e8e5df;
   --color-inverse: #282828;
 
   --font-sans: "Manrope", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;

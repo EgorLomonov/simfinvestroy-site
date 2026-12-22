@@ -92,6 +92,22 @@ export default function Footer() {
 
   return (
     <footer className="border-t border-line bg-surface-soft pb-20 text-muted md:pb-0">
+      <div className="container-site border-b border-line py-6">
+        <div className="flex items-center gap-3">
+          <img
+            src="/images/logo-dark-310x44.png"
+            alt="СимфИнвестСтрой"
+            className="h-9 w-auto"
+          />
+          <div>
+            <div className="font-extrabold text-ink">СимфИнвестСтрой</div>
+            <div className="text-xs text-muted">
+              Ремонт квартир, домов и коммерческих помещений в Симферополе и
+              Крыму
+            </div>
+          </div>
+        </div>
+      </div>
       <div className="container-site grid gap-10 py-12 md:grid-cols-3">
         <div>
           <h2 className="mb-4 text-base font-bold text-ink">Связь с нами</h2>
@@ -175,12 +191,12 @@ export default function Footer() {
               </a>
             </li>
             <li>
-              <a href="/#calculator" className="text-ink transition hover:text-primary">
-                Калькулятор
+              <a href="/#advantages" className="text-ink transition hover:text-primary">
+                Преимущества
               </a>
             </li>
             <li>
-              <a href="/#lead" className="text-ink transition hover:text-primary">
+              <a href="/#contacts" className="text-ink transition hover:text-primary">
                 Контакты
               </a>
             </li>

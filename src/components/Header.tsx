@@ -1,16 +1,12 @@
 import { useEffect, useState } from 'react';
 import { contacts } from '../data/contacts';
 
-interface HeaderProps {
-  onOpenModal: () => void;
-}
-
 const navLinks = [
-  { href: '/#services', label: 'Услуги' },
   { href: '/#about', label: 'О компании' },
+  { href: '/#services', label: 'Услуги' },
   { href: '/#gallery', label: 'Наши работы' },
-  { href: '/#calculator', label: 'Калькулятор' },
-  { href: '/#lead', label: 'Контакты' },
+  { href: '/#advantages', label: 'Преимущества' },
+  { href: '/#contacts', label: 'Контакты' },
 ];
 
 function PhoneIcon() {
@@ -49,7 +45,7 @@ function TelegramIcon() {
   );
 }
 
-export default function Header({ onOpenModal }: HeaderProps) {
+export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -77,8 +73,8 @@ export default function Header({ onOpenModal }: HeaderProps) {
               <span className="text-base font-extrabold text-ink sm:text-lg">
                 СимфИнвестСтрой
               </span>
-              <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-primary">
-                Ремонт под ключ
+              <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-coffee">
+                Ремонтная компания
               </span>
             </span>
           </a>
@@ -127,12 +123,9 @@ export default function Header({ onOpenModal }: HeaderProps) {
               </a>
             )}
 
-            <button
-              onClick={onOpenModal}
-              className="btn btn-primary hidden md:inline-flex"
-            >
-              Оставить заявку
-            </button>
+            <a href="#calculator" className="btn btn-primary hidden md:inline-flex">
+              Получить расчёт
+            </a>
 
             <button
               onClick={() => setMenuOpen((v) => !v)}
@@ -162,7 +155,7 @@ export default function Header({ onOpenModal }: HeaderProps) {
             <a
               href={`tel:${contacts.phone1Href}`}
               onClick={() => setMenuOpen(false)}
-              className="rounded-btn px-3 py-2.5 font-bold text-primary"
+              className="rounded-btn px-3 py-2.5 font-bold text-coffee"
             >
               Позвонить: {contacts.phone1}
             </a>

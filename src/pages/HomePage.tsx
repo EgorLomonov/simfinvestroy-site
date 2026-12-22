@@ -7,6 +7,7 @@ import WhyUs from '../components/WhyUs';
 import HowWeWork from '../components/HowWeWork';
 import Calculator from '../components/Calculator';
 import LeadForm from '../components/LeadForm';
+import Contacts from '../components/Contacts';
 import Seo from '../components/Seo';
 import { SITE_URL } from '../data/site';
 
@@ -42,6 +43,7 @@ export default function HomePage() {
       <HowWeWork />
       <Calculator onGetEstimate={handleEstimate} />
       <LeadForm prefill={prefill} />
+      <Contacts />
     </>
   );
 }
