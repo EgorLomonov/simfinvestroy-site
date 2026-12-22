@@ -18,27 +18,27 @@ function CalcIcon() {
   );
 }
 
-function ShieldIcon() {
-  return (
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className={iconClass} aria-hidden="true">
-      <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" />
-    </svg>
-  );
-}
-
-function WalletIcon() {
-  return (
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className={iconClass} aria-hidden="true">
-      <path strokeLinecap="round" strokeLinejoin="round" d="M21 12a2.25 2.25 0 0 0-2.25-2.25H15a3 3 0 1 1-6 0H5.25A2.25 2.25 0 0 0 3 12m18 0v6a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 18v-6m18 0V9M3 12V9m18 0a2.25 2.25 0 0 0-2.25-2.25H5.25A2.25 2.25 0 0 0 3 9m18 0V6a2.25 2.25 0 0 0-2.25-2.25H5.25A2.25 2.25 0 0 0 3 6v3" />
-    </svg>
-  );
-}
-
 function EyeIcon() {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className={iconClass} aria-hidden="true">
       <path strokeLinecap="round" strokeLinejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
       <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+    </svg>
+  );
+}
+
+function StepsIcon() {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className={iconClass} aria-hidden="true">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 12h16.5m-16.5 3.75h16.5M3.75 19.5h16.5M5.625 4.5h12.75a1.875 1.875 0 0 1 0 3.75H5.625a1.875 1.875 0 0 1 0-3.75Z" />
+    </svg>
+  );
+}
+
+function BoxIcon() {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className={iconClass} aria-hidden="true">
+      <path strokeLinecap="round" strokeLinejoin="round" d="m21 7.5-9-5.25L3 7.5m18 0-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" />
     </svg>
   );
 }
@@ -53,32 +53,29 @@ function CameraIcon() {
 }
 
 const items: { title: string; text: string; icon: ReactNode }[] = [
-  { title: 'Договор', text: 'Фиксируем стоимость и сроки, работаем официально.', icon: <DocIcon /> },
+  { title: 'Официальный договор', text: 'Фиксируем стоимость, сроки и обязательства.', icon: <DocIcon /> },
   { title: 'Прозрачная смета', text: 'Все позиции расписаны, без скрытых доплат.', icon: <CalcIcon /> },
-  { title: 'Гарантия', text: '5 лет на все ремонтные работы.', icon: <ShieldIcon /> },
-  { title: 'Поэтапная оплата', text: 'Платите за выполненные этапы.', icon: <WalletIcon /> },
-  { title: 'Контроль качества', text: 'Прораб принимает каждый этап.', icon: <EyeIcon /> },
-  { title: 'Фотоотчёты', text: 'Показываем ход работ на объекте.', icon: <CameraIcon /> },
+  { title: 'Контроль качества', text: 'Прораб принимает каждый этап работ.', icon: <EyeIcon /> },
+  { title: 'Поэтапная организация работ', text: 'Понятный график и отчётность.', icon: <StepsIcon /> },
+  { title: 'Согласование материалов', text: 'Подбираем и согласуем материалы заранее.', icon: <BoxIcon /> },
+  { title: 'Фотоотчёты о ходе ремонта', text: 'Показываем, что происходит на объекте.', icon: <CameraIcon /> },
 ];
 
 export default function WhyUs() {
   return (
     <section id="advantages" className="py-14 md:py-20">
       <div className="container-site">
-        <h2 className="mb-3 text-3xl font-extrabold md:text-4xl">
-          Преимущества
+        <h2 className="mb-4 text-3xl font-extrabold md:text-4xl">
+          Ваш ремонт под контролем
         </h2>
-        <p className="mb-10 max-w-2xl text-base text-body md:text-lg">
-          Работаем прозрачно и отвечаем за результат на каждом этапе.
-        </p>
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((item) => (
             <div
               key={item.title}
-              className="flex gap-4 rounded-card border border-line bg-surface p-5"
+              className="flex gap-4 rounded-card border border-line bg-white p-5"
             >
-              <span className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-[12px] bg-primary/10 text-primary">
+              <span className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-[12px] bg-primary/15 text-primary">
                 {item.icon}
               </span>
               <div>

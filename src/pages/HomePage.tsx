@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import Hero from '../components/Hero';
-import Advantages from '../components/Advantages';
 import ServicesLinks from '../components/ServicesLinks';
 import About from '../components/About';
 import Gallery from '../components/Gallery';
@@ -12,10 +11,12 @@ import Seo from '../components/Seo';
 import { SITE_URL } from '../data/site';
 
 interface EstimatePrefill {
+  objectType: string;
   area: number;
   typeLabel: string;
   pricePerM: number;
   materials: boolean;
+  wishes: string;
 }
 
 export default function HomePage() {
@@ -29,12 +30,11 @@ export default function HomePage() {
   return (
     <>
       <Seo
-        title="СимфИнвестСтрой — ремонт квартир под ключ в Симферополе"
-        description="Комплексный ремонт квартир и коммерческих помещений под ключ. Бесплатный вызов замерщика, гарантия 5 лет, качественные материалы."
+        title="Ремонт квартир, домов и коммерческих помещений в Симферополе — СимфИнвестСтрой"
+        description="Ремонт квартир под ключ, ремонт частных домов и коммерческих помещений в Симферополе и Крыму. Рассчитайте предварительную стоимость ремонта и оставьте заявку."
         canonical={`${SITE_URL}/`}
       />
       <Hero />
-      <Advantages />
       <ServicesLinks />
       <About />
       <Gallery />

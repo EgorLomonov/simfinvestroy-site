@@ -1,66 +1,77 @@
-import { useState } from 'react';
-import Lightbox from 'yet-another-react-lightbox';
-import 'yet-another-react-lightbox/styles.css';
-import { galleryItems } from '../data/gallery';
-
-const slides = galleryItems.map((item) => ({
-  src: item.full,
-  title: item.title,
-  description: item.location,
-}));
+const projects = [
+  {
+    id: 1,
+    title: 'Ремонт квартиры',
+    type: 'Квартира',
+    desc: 'Комплексный ремонт и отделка жилой квартиры под ключ.',
+    image: '/images/gallery-1-1200x800-original.webp',
+  },
+  {
+    id: 2,
+    title: 'Ремонт частного дома',
+    type: 'Частный дом',
+    desc: 'Отделка и ремонт частного дома с инженерными работами.',
+    image: '/images/gallery-3-1200x800-original.webp',
+  },
+  {
+    id: 3,
+    title: 'Ремонт коммерческого помещения',
+    type: 'Коммерческое помещение',
+    desc: 'Ремонт офиса с зонированием, электрикой и освещением.',
+    image: '/images/gallery-4-1200x800-original.webp',
+  },
+];
 
 export default function Gallery() {
-  const [index, setIndex] = useState(-1);
-
   return (
     <section id="gallery" className="py-14 md:py-20">
       <div className="container-site">
-        <h2 className="mb-3 text-3xl font-extrabold md:text-4xl">
-          Примеры наших работ
+        <h2 className="mb-4 text-3xl font-extrabold md:text-4xl">
+          Результат говорит сам за себя
         </h2>
-        <p className="mb-10 max-w-2xl text-base text-body md:text-lg">
-          Реальные объекты — косметический, капитальный и индивидуальный ремонт.
-        </p>
 
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {galleryItems.map((g, i) => (
-            <button
-              key={g.id}
-              onClick={() => setIndex(i)}
-              className="group overflow-hidden rounded-card border border-line bg-surface text-left shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-card"
+        <div className="grid gap-5 md:grid-cols-3">
+          {projects.map((p) => (
+            <article
+              key={p.id}
+              className="overflow-hidden rounded-card border border-line bg-white shadow-soft"
             >
               <div className="relative overflow-hidden">
                 <img
-                  src={g.src}
-                  alt={g.title}
+                  src={p.image}
+                  alt={p.title}
                   loading="lazy"
                   decoding="async"
-                  className="h-56 w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="h-52 w-full object-cover"
                 />
-                <span className="absolute left-3 top-3 rounded-md bg-surface/90 px-2 py-1 text-xs font-semibold text-ink">
-                  Пример работ
+                <span className="absolute left-3 top-3 rounded-md bg-white/90 px-2 py-1 text-xs font-semibold text-ink">
+                  DEMO
                 </span>
               </div>
-              <div className="flex items-center justify-between gap-3 p-4">
-                <div>
-                  <div className="font-bold text-ink">{g.title}</div>
-                  <div className="text-sm text-muted">{g.location}</div>
-                </div>
-                <span className="text-primary transition-transform duration-300 group-hover:translate-x-1">
-                  →
-                </span>
+              <div className="p-5">
+                <h3 className="text-lg font-bold text-ink">{p.title}</h3>
+                <dl className="mt-3 space-y-1 text-sm">
+                  <div className="flex justify-between gap-3">
+                    <dt className="text-muted">Тип объекта</dt>
+                    <dd className="font-semibold text-ink">{p.type}</dd>
+                  </div>
+                  <div className="flex justify-between gap-3">
+                    <dt className="text-muted">Площадь</dt>
+                    <dd className="font-semibold text-ink">уточняется</dd>
+                  </div>
+                </dl>
+                <p className="mt-3 text-sm text-muted">{p.desc}</p>
               </div>
-            </button>
+            </article>
           ))}
         </div>
-      </div>
 
-      <Lightbox
-        open={index >= 0}
-        close={() => setIndex(-1)}
-        index={index}
-        slides={slides}
-      />
+        <div className="mt-8 text-center">
+          <a href="#lead" className="btn btn-primary">
+            Обсудить мой проект
+          </a>
+        </div>
+      </div>
     </section>
   );
 }

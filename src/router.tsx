@@ -28,6 +28,7 @@ const router = createBrowserRouter([
         element: <ServicePage slug="kapitalnyy-remont" />,
       },
       { path: 'remont-ofisov', element: <ServicePage slug="remont-ofisov" /> },
+      { path: 'remont-domov', element: <ServicePage slug="remont-domov" /> },
       { path: '*', element: <NotFoundPage /> },
     ],
   },

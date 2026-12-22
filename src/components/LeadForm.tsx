@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ChangeEvent } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -27,18 +27,28 @@ const leadSchema = z.object({
 
 type LeadValues = z.infer<typeof leadSchema>;
 
+interface Attachment {
+  filename: string;
+  mime: string;
+  data: string;
+}
+
 interface LeadFormProps {
   prefill?: {
+    objectType: string;
     area: number;
     typeLabel: string;
     pricePerM: number;
     materials: boolean;
+    wishes: string;
   } | null;
 }
 
 export default function LeadForm({ prefill }: LeadFormProps) {
   const [serverError, setServerError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
+  const [attachment, setAttachment] = useState<Attachment | null>(null);
+  const [fileError, setFileError] = useState<string | null>(null);
   const startedAt = useRef(Date.now());
 
   const {
@@ -63,13 +73,42 @@ export default function LeadForm({ prefill }: LeadFormProps) {
 
   useEffect(() => {
     if (prefill) {
-      setValue(
-        'comment',
-        `Площадь: ${prefill.area} м², вид: ${prefill.typeLabel} (${prefill.pricePerM} ₽/м²)${prefill.materials ? ', материалы включены' : ''}`,
-        { shouldDirty: true }
-      );
+      setValue('objectType', prefill.objectType, { shouldDirty: true });
+      const comment =
+        `Площадь: ${prefill.area} м², вид: ${prefill.typeLabel} (${prefill.pricePerM} ₽/м²), ` +
+        `${prefill.materials ? 'материалы включены' : 'только работы'}` +
+        (prefill.wishes ? `. Пожелания: ${prefill.wishes}` : '');
+      setValue('comment', comment, { shouldDirty: true });
     }
   }, [prefill, setValue]);
+
+  const onFileChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setFileError(null);
+    const allowed = [
+      'image/jpeg',
+      'image/png',
+      'image/webp',
+      'image/heic',
+      'image/heif',
+      'application/pdf',
+    ];
+    if (!allowed.includes(file.type)) {
+      setFileError('Файл должен быть изображением или PDF');
+      return;
+    }
+    if (file.size > 2 * 1024 * 1024) {
+      setFileError('Файл не должен превышать 2 МБ');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      const data = String(reader.result).split(',')[1] ?? '';
+      setAttachment({ filename: file.name, mime: file.type, data });
+    };
+    reader.readAsDataURL(file);
+  };
 
   const submit = async (values: LeadValues) => {
     setServerError(null);
@@ -82,6 +121,7 @@ export default function LeadForm({ prefill }: LeadFormProps) {
         kvm: '',
         objectType: values.objectType,
         comment: values.comment.trim(),
+        attachment: attachment ?? undefined,
         page: window.location.pathname,
         ts: startedAt.current,
         website: values.website,
@@ -89,6 +129,7 @@ export default function LeadForm({ prefill }: LeadFormProps) {
       setSuccess(true);
       reachGoal('lead');
       reset();
+      setAttachment(null);
       startedAt.current = Date.now();
     } catch (error) {
       setServerError(
@@ -102,13 +143,12 @@ export default function LeadForm({ prefill }: LeadFormProps) {
   return (
     <section id="lead" className="py-14 md:py-20">
       <div className="container-site">
-        <div className="mx-auto max-w-2xl rounded-card border border-line bg-surface p-6 shadow-card md:p-10">
+        <div className="mx-auto max-w-2xl rounded-card border border-line bg-white p-6 shadow-card md:p-10">
           <h2 className="text-2xl font-extrabold text-ink md:text-3xl">
-            Оставьте заявку
+            Давайте обсудим ваш ремонт
           </h2>
-          <p className="mx-auto mt-3 max-w-xl text-muted">
-            Опишите задачу — перезвоним, ответим на вопросы и рассчитаем точную
-            смету.
+          <p className="mt-3 text-muted">
+            Оставьте контакты, и мы свяжемся с вами для обсуждения проекта.
           </p>
 
           <form className="mt-8" onSubmit={handleSubmit(submit)} noValidate>
@@ -197,6 +237,29 @@ export default function LeadForm({ prefill }: LeadFormProps) {
                   <p className="mt-1 px-1 text-xs text-red-500">
                     {errors.comment.message}
                   </p>
+                )}
+              </div>
+
+              <div>
+                <label className="block">
+                  <span className="text-xs font-semibold text-ink">
+                    Фото или планировка (необязательно, до 2 МБ)
+                  </span>
+                  <input
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp,image/heic,image/heif,application/pdf"
+                    onChange={onFileChange}
+                    className="mt-2 block w-full text-sm text-muted file:mr-4 file:rounded-btn file:border-0 file:bg-primary/15 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-ink"
+                    disabled={isSubmitting}
+                  />
+                </label>
+                {attachment && (
+                  <p className="mt-1 text-xs text-green-700">
+                    Прикреплено: {attachment.filename}
+                  </p>
+                )}
+                {fileError && (
+                  <p className="mt-1 text-xs text-red-500">{fileError}</p>
                 )}
               </div>
 

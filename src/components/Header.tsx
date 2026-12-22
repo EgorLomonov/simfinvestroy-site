@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { contacts } from '../data/contacts';
-import ThemeToggle from './ThemeToggle';
 
 interface HeaderProps {
   onOpenModal: () => void;
@@ -9,9 +8,7 @@ interface HeaderProps {
 const navLinks = [
   { href: '/#services', label: 'Услуги' },
   { href: '/#about', label: 'О компании' },
-  { href: '/#gallery', label: 'Проекты' },
-  { href: '/#advantages', label: 'Преимущества' },
-  { href: '/#process', label: 'Этапы' },
+  { href: '/#gallery', label: 'Наши работы' },
   { href: '/#calculator', label: 'Калькулятор' },
   { href: '/#lead', label: 'Контакты' },
 ];
@@ -65,21 +62,16 @@ export default function Header({ onOpenModal }: HeaderProps) {
   return (
     <header className="fixed top-0 left-0 right-0 z-50">
       <div
-        className={`border-b border-line backdrop-blur-md transition-all duration-300 ${
-          scrolled ? 'bg-surface/95 shadow-soft' : 'bg-surface/90'
+        className={`border-b border-line bg-surface/90 backdrop-blur-md transition-shadow duration-300 ${
+          scrolled ? 'shadow-soft' : ''
         }`}
       >
-        <div className="container-site flex items-center justify-between py-2.5">
+        <div className="container-site relative flex h-16 items-center justify-between md:h-[72px]">
           <a href="/" className="flex items-center gap-3">
             <img
               src="/images/logo-dark-310x44.png"
-              alt=""
-              className="theme-logo-light h-10 w-auto"
-            />
-            <img
-              src="/images/logo-inverse-310x44.png"
-              alt=""
-              className="theme-logo-dark h-10 w-auto"
+              alt="СимфИнвестСтрой"
+              className="h-10 w-auto"
             />
             <span className="flex flex-col leading-tight">
               <span className="text-base font-extrabold text-ink sm:text-lg">
@@ -90,6 +82,18 @@ export default function Header({ onOpenModal }: HeaderProps) {
               </span>
             </span>
           </a>
+
+          <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-7 lg:flex">
+            {navLinks.map((l) => (
+              <a
+                key={l.href}
+                href={l.href}
+                className="text-sm font-semibold text-ink transition hover:text-primary"
+              >
+                {l.label}
+              </a>
+            ))}
+          </nav>
 
           <div className="flex items-center gap-2 md:gap-3">
             <a
@@ -123,8 +127,6 @@ export default function Header({ onOpenModal }: HeaderProps) {
               </a>
             )}
 
-            <ThemeToggle />
-
             <button
               onClick={onOpenModal}
               className="btn btn-primary hidden md:inline-flex"
@@ -136,7 +138,7 @@ export default function Header({ onOpenModal }: HeaderProps) {
               onClick={() => setMenuOpen((v) => !v)}
               aria-label="Меню"
               aria-expanded={menuOpen}
-              className="flex h-10 w-10 items-center justify-center rounded-btn border border-line text-ink transition hover:border-primary hover:text-primary"
+              className="flex h-10 w-10 items-center justify-center rounded-btn border border-line text-ink transition hover:border-primary hover:text-primary lg:hidden"
             >
               {menuOpen ? '✕' : '☰'}
             </button>
@@ -145,7 +147,7 @@ export default function Header({ onOpenModal }: HeaderProps) {
       </div>
 
       {menuOpen && (
-        <nav className="border-b border-line bg-surface/98 backdrop-blur-md">
+        <nav className="border-b border-line bg-surface lg:hidden">
           <div className="container-site grid gap-1 py-3">
             {navLinks.map((l) => (
               <a
@@ -160,7 +162,7 @@ export default function Header({ onOpenModal }: HeaderProps) {
             <a
               href={`tel:${contacts.phone1Href}`}
               onClick={() => setMenuOpen(false)}
-              className="rounded-btn px-3 py-2.5 font-bold text-primary lg:hidden"
+              className="rounded-btn px-3 py-2.5 font-bold text-primary"
             >
               Позвонить: {contacts.phone1}
             </a>

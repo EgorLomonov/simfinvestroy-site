@@ -1,27 +1,20 @@
 import { contacts } from '../data/contacts';
 
-export default function MobileCallBar() {
+interface MobileCallBarProps {
+  onOpenModal: () => void;
+}
+
+export default function MobileCallBar({ onOpenModal }: MobileCallBarProps) {
   return (
-    <a
-      href={`tel:${contacts.phone1Href}`}
-      aria-label="Позвонить"
-      className="fixed right-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-[1500] flex h-14 w-14 items-center justify-center rounded-full bg-primary/85 text-white shadow-lg backdrop-blur-sm transition-colors hover:bg-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-white/80 md:hidden"
-    >
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        fill="none"
-        viewBox="0 0 24 24"
-        strokeWidth={2}
-        stroke="currentColor"
-        className="h-6 w-6"
-        aria-hidden="true"
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z"
-        />
-      </svg>
-    </a>
+    <div className="fixed inset-x-0 bottom-0 z-[1500] border-t border-line bg-white/95 p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur-md md:hidden">
+      <div className="grid grid-cols-2 gap-2">
+        <a href={`tel:${contacts.phone1Href}`} className="btn btn-secondary">
+          Позвонить
+        </a>
+        <button onClick={onOpenModal} className="btn btn-primary">
+          Оставить заявку
+        </button>
+      </div>
+    </div>
   );
 }

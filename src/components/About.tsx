@@ -1,8 +1,7 @@
-const metrics = [
-  { value: '5 лет', label: 'гарантия на работы' },
-  { value: '24 ч', label: 'смета после замера' },
-  { value: '0 ₽', label: 'выезд замерщика' },
-  { value: 'KNAUF · ABB · BIOFA', label: 'материалы' },
+const points = [
+  'Официальный договор и прозрачная смета',
+  'Контроль качества на каждом этапе',
+  'Согласование материалов и сроков',
 ];
 
 export default function About() {
@@ -20,32 +19,29 @@ export default function About() {
         </div>
 
         <div>
-          <h2 className="mb-4 text-3xl font-extrabold md:text-4xl">
-            О компании
+          <h2 className="mb-4 text-3xl font-extrabold leading-[1.15] md:text-4xl">
+            Создаём пространство, в котором хочется жить и работать
           </h2>
           <p className="leading-relaxed text-body">
-            «СимфИнвестСтрой» выполняет ремонт квартир и коммерческих помещений
-            под ключ в Симферополе и Симферопольском районе. Берём на себя весь
-            цикл — замер, смета, закупка материалов, работы и приёмка.
+            «СимфИнвестСтрой» — компания, специализирующаяся на ремонте квартир,
+            частных домов и коммерческих помещений в Симферополе и Республике
+            Крым.
           </p>
           <p className="mt-4 leading-relaxed text-body">
-            Работаем по договору, с прорабом на объекте и фиксированной сметой.
-            Материалы — KNAUF, ABB, BIOFA. Гарантия на все работы — 5 лет.
+            Мы уделяем внимание качеству исполнения, организации работ,
+            прозрачности сметы и соблюдению согласованных условий сотрудничества.
+            Наша задача — сделать процесс ремонта понятным и комфортным для
+            заказчика.
           </p>
 
-          <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
-            {metrics.map((m) => (
-              <div
-                key={m.value}
-                className="rounded-card border border-line bg-surface p-4 text-center"
-              >
-                <div className="text-lg font-extrabold text-primary">
-                  {m.value}
-                </div>
-                <div className="mt-1 text-xs text-muted">{m.label}</div>
-              </div>
+          <ul className="mt-6 space-y-3">
+            {points.map((p) => (
+              <li key={p} className="flex gap-3 font-semibold text-ink">
+                <span className="font-bold text-primary">—</span>
+                <span>{p}</span>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </div>
     </section>

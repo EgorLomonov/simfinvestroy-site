@@ -91,7 +91,7 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-line bg-surface-soft text-muted">
+    <footer className="border-t border-line bg-surface-soft pb-20 text-muted md:pb-0">
       <div className="container-site grid gap-10 py-12 md:grid-cols-3">
         <div>
           <h2 className="mb-4 text-base font-bold text-ink">Связь с нами</h2>
@@ -161,22 +161,27 @@ export default function Footer() {
           <ul className="space-y-2 text-sm font-bold">
             <li>
               <a href="/#services" className="text-ink transition hover:text-primary">
-                Наши услуги
+                Услуги
               </a>
             </li>
             <li>
-              <a href="/#calculator" className="text-ink transition hover:text-primary">
-                Калькулятор ремонта
-              </a>
-            </li>
-            <li>
-              <a href="/#process" className="text-ink transition hover:text-primary">
-                Как мы работаем
+              <a href="/#about" className="text-ink transition hover:text-primary">
+                О компании
               </a>
             </li>
             <li>
               <a href="/#gallery" className="text-ink transition hover:text-primary">
-                Примеры работ
+                Наши работы
+              </a>
+            </li>
+            <li>
+              <a href="/#calculator" className="text-ink transition hover:text-primary">
+                Калькулятор
+              </a>
+            </li>
+            <li>
+              <a href="/#lead" className="text-ink transition hover:text-primary">
+                Контакты
               </a>
             </li>
             <li>

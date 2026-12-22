@@ -355,6 +355,31 @@ $areaRaw = clean_text($data['kvm'] ?? '', 12);
 $page = clean_text($data['page'] ?? '', 200);
 $objectType = clean_text($data['objectType'] ?? '', 60);
 $comment = clean_text($data['comment'] ?? '', 1000);
+
+$attachName = '';
+$attachment = $data['attachment'] ?? null;
+if (is_array($attachment)) {
+    $attName = clean_text($attachment['filename'] ?? '', 120);
+    $attMime = clean_text($attachment['mime'] ?? '', 60);
+    $attData = is_string($attachment['data'] ?? null) ? $attachment['data'] : '';
+    $allowed = ['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/heif', 'application/pdf'];
+    if ($attName !== '' && in_array($attMime, $allowed, true) && $attData !== '') {
+        $bin = base64_decode($attData, true);
+        if ($bin !== false && strlen($bin) <= 2097152) {
+            $ext = preg_replace('/[^a-zA-Z0-9]/', '', (string) pathinfo($attName, PATHINFO_EXTENSION));
+            $ext = substr($ext, 0, 6);
+            $dir = dirname($configPath) . '/uploads';
+            if (!is_dir($dir)) {
+                @mkdir($dir, 0750, true);
+            }
+            $saveName = date('Ymd-His') . '-' . bin2hex(random_bytes(6)) . ($ext !== '' ? '.' . $ext : '');
+            if (@file_put_contents($dir . '/' . $saveName, $bin) !== false) {
+                $attachName = $attName;
+            }
+        }
+    }
+}
+
 $digits = preg_replace('/\D+/', '', $phone) ?? '';
 $area = (float) str_replace(',', '.', $areaRaw);
 
@@ -396,6 +421,9 @@ if ($objectType !== '') {
 if ($comment !== '') {
     $messageLines[] = 'Комментарий: ' . $comment;
 }
+if ($attachName !== '') {
+    $messageLines[] = 'Приложение: ' . $attachName . ' (сохранено на сервере)';
+}
 $messageLines[] = '';
 $messageLines[] = 'Страница: ' . ($page !== '' ? $page : '/');
 $messageLines[] = 'Время: ' . date('d.m.Y H:i');
@@ -414,6 +442,7 @@ log_request($logFile, [
     $areaRaw,
     $objectType,
     $comment,
+    $attachName,
     $page,
     $emailResult[1],
     $maxResult[1],

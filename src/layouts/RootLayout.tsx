@@ -53,7 +53,7 @@ export default function RootLayout() {
         </Suspense>
       </main>
       <Footer />
-      <MobileCallBar />
+      <MobileCallBar onOpenModal={openModal} />
       <RequestModal open={modalOpen} onClose={() => setModalOpen(false)} />
     </div>
   );

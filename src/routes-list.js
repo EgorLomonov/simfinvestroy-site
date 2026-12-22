@@ -4,4 +4,5 @@ export default [
   '/kosmeticheskiy-remont',
   '/kapitalnyy-remont',
   '/remont-ofisov',
+  '/remont-domov',
 ]

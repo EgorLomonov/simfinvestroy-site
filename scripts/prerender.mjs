@@ -14,6 +14,7 @@ const routes = [
   '/kosmeticheskiy-remont',
   '/kapitalnyy-remont',
   '/remont-ofisov',
+  '/remont-domov',
   '/privacy',
 ];
 

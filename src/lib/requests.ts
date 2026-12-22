@@ -8,6 +8,11 @@ export interface RequestPayload {
   website: string;
   objectType?: string;
   comment?: string;
+  attachment?: {
+    filename: string;
+    mime: string;
+    data: string;
+  };
 }
 
 export async function sendRequest(payload: RequestPayload): Promise<void> {
