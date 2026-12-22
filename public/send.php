@@ -66,7 +66,38 @@ function check_rate_limit(string $ip, int $limit = 5, int $window = 60): void
     fclose($handle);
 }
 
-function send_email(array $cfg, string $subject, string $body): array
+function build_email(string $from, string $subject, string $text, string $attachPath = '', string $attachName = ''): array
+{
+    $boundary = '=_simf_' . bin2hex(random_bytes(12));
+    $headers = [
+        'From: ' . $from,
+        'Reply-To: ' . $from,
+        'MIME-Version: 1.0',
+        'Content-Type: multipart/mixed; boundary="' . $boundary . '"',
+    ];
+
+    $body = '--' . $boundary . "\r\n";
+    $body .= "Content-Type: text/plain; charset=UTF-8\r\n";
+    $body .= "Content-Transfer-Encoding: 8bit\r\n\r\n";
+    $body .= $text . "\r\n";
+
+    if ($attachPath !== '' && is_file($attachPath)) {
+        $content = (string) @file_get_contents($attachPath);
+        if ($content !== '') {
+            $safeName = preg_replace('/[^\x20-\x7E]/', '_', $attachName) ?: 'attachment';
+            $body .= '--' . $boundary . "\r\n";
+            $body .= 'Content-Type: application/octet-stream; name="' . $safeName . "\"\r\n";
+            $body .= 'Content-Disposition: attachment; filename="' . $safeName . "\"\r\n";
+            $body .= "Content-Transfer-Encoding: base64\r\n\r\n";
+            $body .= chunk_split(base64_encode($content), 76, "\r\n") . "\r\n";
+        }
+    }
+
+    $body .= '--' . $boundary . "--\r\n";
+    return [$headers, $body];
+}
+
+function send_email(array $cfg, string $subject, string $body, string $attachPath = '', string $attachName = ''): array
 {
     $to = trim((string) ($cfg['to'] ?? ''));
     $from = trim((string) ($cfg['from'] ?? ''));
@@ -75,26 +106,21 @@ function send_email(array $cfg, string $subject, string $body): array
     }
 
     if (!empty($cfg['smtp']['enabled']) && !empty($cfg['smtp']['host'])) {
-        return smtp_send($cfg['smtp'], $from, $to, $subject, $body);
+        return smtp_send($cfg['smtp'], $from, $to, $subject, $body, $attachPath, $attachName);
     }
 
+    [$mimeHeaders, $mimeBody] = build_email($from, $subject, $body, $attachPath, $attachName);
     $encodedSubject = '=?UTF-8?B?' . base64_encode($subject) . '?=';
-    $headers = implode("\r\n", [
-        'From: ' . $from,
-        'Reply-To: ' . $from,
-        'MIME-Version: 1.0',
-        'Content-Type: text/plain; charset=UTF-8',
-        'Content-Transfer-Encoding: 8bit',
-    ]);
+    $headers = implode("\r\n", $mimeHeaders);
 
-    $ok = @mail($to, $encodedSubject, $body, $headers, '-f' . $from);
+    $ok = @mail($to, $encodedSubject, $mimeBody, $headers, '-f' . $from);
     if (!$ok) {
-        $ok = @mail($to, $encodedSubject, $body, $headers);
+        $ok = @mail($to, $encodedSubject, $mimeBody, $headers);
     }
     return [$ok, $ok ? 'email: ok' : 'email: mail() failed'];
 }
 
-function smtp_send(array $cfg, string $from, string $to, string $subject, string $body): array
+function smtp_send(array $cfg, string $from, string $to, string $subject, string $body, string $attachPath = '', string $attachName = ''): array
 {
     $host = trim((string) ($cfg['host'] ?? ''));
     $port = (int) ($cfg['port'] ?? 465);
@@ -160,17 +186,15 @@ function smtp_send(array $cfg, string $from, string $to, string $subject, string
         $expect($send('RCPT TO:<' . $to . '>'), [250, 251]);
         $expect($send('DATA'), [354]);
 
-        $normalized = str_replace("\n", "\r\n", str_replace("\r\n", "\n", $body));
+        [$mimeHeaders, $mimeBody] = build_email($from, $subject, $body, $attachPath, $attachName);
+        $normalized = str_replace("\n", "\r\n", str_replace("\r\n", "\n", $mimeBody));
         $normalized = preg_replace('/^\./m', '..', $normalized) ?? $normalized;
 
         $headers = implode("\r\n", [
             'Subject: =?UTF-8?B?' . base64_encode($subject) . '?=',
-            'From: ' . $from,
             'To: ' . $to,
             'Date: ' . date('r'),
-            'MIME-Version: 1.0',
-            'Content-Type: text/plain; charset=UTF-8',
-            'Content-Transfer-Encoding: 8bit',
+            ...$mimeHeaders,
         ]);
         fwrite($fp, $headers . "\r\n\r\n" . $normalized . "\r\n.\r\n");
         $expect($read(), [250]);
@@ -357,6 +381,7 @@ $objectType = clean_text($data['objectType'] ?? '', 60);
 $comment = clean_text($data['comment'] ?? '', 1000);
 
 $attachName = '';
+$attachPath = '';
 $attachment = $data['attachment'] ?? null;
 if (is_array($attachment)) {
     $attName = clean_text($attachment['filename'] ?? '', 120);
@@ -375,6 +400,7 @@ if (is_array($attachment)) {
             $saveName = date('Ymd-His') . '-' . bin2hex(random_bytes(6)) . ($ext !== '' ? '.' . $ext : '');
             if (@file_put_contents($dir . '/' . $saveName, $bin) !== false) {
                 $attachName = $attName;
+                $attachPath = $dir . '/' . $saveName;
             }
         }
     }
@@ -422,7 +448,7 @@ if ($comment !== '') {
     $messageLines[] = 'Комментарий: ' . $comment;
 }
 if ($attachName !== '') {
-    $messageLines[] = 'Приложение: ' . $attachName . ' (сохранено на сервере)';
+    $messageLines[] = 'Приложение: ' . $attachName . ' (вложено в письмо)';
 }
 $messageLines[] = '';
 $messageLines[] = 'Страница: ' . ($page !== '' ? $page : '/');
@@ -430,7 +456,7 @@ $messageLines[] = 'Время: ' . date('d.m.Y H:i');
 $messageLines[] = 'IP: ' . $ip;
 $message = implode("\n", $messageLines);
 
-$emailResult = send_email($emailCfg, $subject, $message);
+$emailResult = send_email($emailCfg, $subject, $message, $attachPath, $attachName);
 $maxResult = send_max($maxCfg, $message);
 
 log_request($logFile, [
