@@ -63,10 +63,11 @@ export default function RequestModal({ open, onClose }: RequestModalProps) {
           id="request-modal-title"
           className="text-center text-2xl font-bold text-dark mb-2"
         >
-          Оставить заявку
+          Расскажите о вашем ремонте
         </h3>
         <p className="text-center text-body text-sm">
-          Заполните форму, и мы свяжемся с вами
+          Оставьте заявку, и мы свяжемся с вами для обсуждения проекта и расчёта
+          стоимости.
         </p>
 
         <RequestForm

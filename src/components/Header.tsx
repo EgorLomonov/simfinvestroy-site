@@ -63,7 +63,7 @@ export default function Header() {
         }`}
       >
         <div className="container-site relative flex h-16 items-center justify-between md:h-[72px]">
-          <a href="/" className="flex items-center gap-3">
+          <a href="/" className="flex shrink-0 items-center gap-3">
             <img
               src="/images/logo-dark-310x44.png"
               alt="СимфИнвестСтрой"
@@ -79,7 +79,7 @@ export default function Header() {
             </span>
           </a>
 
-          <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-7 lg:flex">
+          <nav className="hidden flex-1 items-center justify-center gap-7 lg:flex">
             {navLinks.map((l) => (
               <a
                 key={l.href}
@@ -91,10 +91,10 @@ export default function Header() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-2 md:gap-3">
+          <div className="flex shrink-0 items-center gap-2 md:gap-3">
             <a
               href={`tel:${contacts.phone1Href}`}
-              className="hidden items-center gap-2 font-bold text-ink transition hover:text-primary lg:flex"
+              className="hidden items-center gap-2 font-bold text-ink transition hover:text-primary xl:flex"
             >
               <PhoneIcon />
               {contacts.phone1}
