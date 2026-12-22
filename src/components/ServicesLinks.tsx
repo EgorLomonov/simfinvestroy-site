@@ -1,8 +1,13 @@
 import { Link } from 'react-router-dom';
-import { services } from '../data/services';
+import { services, type ServiceData } from '../data/services';
+
+// Порядок карточек по ТЗ: квартиры → дома → коммерческие.
+const order = ['remont-kvartir', 'remont-domov', 'remont-ofisov'];
 
 export default function ServicesLinks() {
-  const featured = services.filter((s) => s.featured);
+  const featured = order
+    .map((slug) => services.find((s) => s.slug === slug))
+    .filter((s): s is ServiceData => Boolean(s));
 
   return (
     <section id="services" className="py-14 md:py-20">
