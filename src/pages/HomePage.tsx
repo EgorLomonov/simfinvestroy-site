@@ -1,7 +1,9 @@
 import { useOutletContext } from 'react-router-dom';
-import HeroSlider from '../components/HeroSlider';
+import Hero from '../components/Hero';
+import ServicesLinks from '../components/ServicesLinks';
 import Pricing from '../components/Pricing';
 import About from '../components/About';
+import HowWeWork from '../components/HowWeWork';
 import Gallery from '../components/Gallery';
 import Mission from '../components/Mission';
 import ParallaxCTA from '../components/ParallaxCTA';
@@ -23,9 +25,11 @@ export default function HomePage() {
         description="Комплексный ремонт квартир и коммерческих помещений под ключ. Бесплатный вызов замерщика, гарантия 5 лет, качественные материалы."
         canonical={`${SITE_URL}/`}
       />
-      <HeroSlider onOpenModal={openModal} />
+      <Hero onOpenModal={openModal} />
+      <ServicesLinks />
       <Pricing />
       <About />
+      <HowWeWork />
       <Gallery />
       <Mission />
       <ParallaxCTA onOpenModal={openModal} />

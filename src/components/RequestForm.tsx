@@ -6,6 +6,7 @@ import {
   type RequestFormValues,
 } from '../schemas/requestForm';
 import { sendRequest } from '../lib/requests';
+import { reachGoal } from '../lib/metrica';
 import { formatPhone } from '../lib/phone';
 
 interface RequestFormProps {
@@ -55,6 +56,7 @@ export default function RequestForm({ onSuccess, onError }: RequestFormProps) {
       });
 
       setSuccess(true);
+      reachGoal('lead');
       reset(DEFAULTS);
       startedAt.current = Date.now();
       onSuccess?.();

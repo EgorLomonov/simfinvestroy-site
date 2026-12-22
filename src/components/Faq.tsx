@@ -1,49 +1,46 @@
-import { useInView } from '../hooks/useInView';
+import { Helmet } from 'react-helmet-async';
 import { faqItems } from '../data/faq';
 
-function FaqRow({ item }: { item: (typeof faqItems)[number] }) {
-  const { ref, inView } = useInView<HTMLDivElement>();
-  const isRight = item.align === 'right';
-
-  return (
-    <div
-      ref={ref}
-      className={`flex flex-col md:flex-row gap-6 mb-10 transition-all duration-700 ${
-        inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-      } ${isRight ? 'md:flex-row-reverse' : ''}`}
-    >
-      <div className="md:w-1/2 rounded-card overflow-hidden shadow-card">
-        <img
-          src={item.image}
-          alt={item.question}
-          loading="lazy"
-          className="w-full h-auto object-cover"
-        />
-      </div>
-      <div className="md:w-1/2 flex flex-col justify-center">
-        <h4 className="text-2xl md:text-3xl font-normal text-primary mb-3">
-          {item.question}
-        </h4>
-        <p className="text-lg text-dark leading-relaxed">{item.answer}</p>
-      </div>
-    </div>
-  );
-}
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqItems.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.answer,
+    },
+  })),
+};
 
 export default function Faq() {
   return (
-    <section id="faq" className="bg-light/80 py-16">
-      <div className="container-site">
-        <h2 className="text-3xl md:text-4xl font-black mb-10 flex items-center gap-3">
-          <span className="text-primary text-5xl">📰</span>
-          <span>
-            Самые важные вопросы{' '}
-            <span className="font-light">и ответы на них</span>
-          </span>
+    <section id="faq" className="py-16">
+      <Helmet>
+        <script type="application/ld+json">{JSON.stringify(faqJsonLd)}</script>
+      </Helmet>
+      <div className="container-site max-w-3xl">
+        <h2 className="mb-6 text-2xl font-black md:text-3xl">
+          Частые вопросы
         </h2>
-        {faqItems.map((item) => (
-          <FaqRow key={item.id} item={item} />
-        ))}
+
+        <div className="space-y-3">
+          {faqItems.map((item) => (
+            <details
+              key={item.question}
+              className="group rounded-card border border-light bg-white p-5"
+            >
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-dark [&::-webkit-details-marker]:hidden">
+                {item.question}
+                <span className="text-xl text-primary transition-transform group-open:rotate-45">
+                  +
+                </span>
+              </summary>
+              <p className="mt-3 text-body">{item.answer}</p>
+            </details>
+          ))}
+        </div>
       </div>
     </section>
   );

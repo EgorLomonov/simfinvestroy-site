@@ -53,7 +53,7 @@ export default function HeroSlider({ onOpenModal }: HeroSliderProps) {
                 className="relative w-full h-full flex items-center bg-cover bg-center"
                 style={{ backgroundImage: `url(${s.bg})` }}
               >
-                <div className="absolute inset-0 bg-black/60" />
+                <div className="absolute inset-0 bg-gradient-to-br from-dark/90 via-dark/60 to-primary/45" />
 
                 <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-white pt-20">
                   {index === 0 ? (

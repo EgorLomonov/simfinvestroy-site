@@ -5,6 +5,7 @@ import NotFoundPage from './pages/NotFoundPage';
 
 const HomePage = lazy(() => import('./pages/HomePage'));
 const PrivacyPage = lazy(() => import('./pages/PrivacyPage'));
+const ServicePage = lazy(() => import('./pages/ServicePage'));
 
 const router = createBrowserRouter([
   {
@@ -14,6 +15,19 @@ const router = createBrowserRouter([
     children: [
       { index: true, element: <HomePage /> },
       { path: 'privacy', element: <PrivacyPage /> },
+      {
+        path: 'remont-kvartir',
+        element: <ServicePage slug="remont-kvartir" />,
+      },
+      {
+        path: 'kosmeticheskiy-remont',
+        element: <ServicePage slug="kosmeticheskiy-remont" />,
+      },
+      {
+        path: 'kapitalnyy-remont',
+        element: <ServicePage slug="kapitalnyy-remont" />,
+      },
+      { path: 'remont-ofisov', element: <ServicePage slug="remont-ofisov" /> },
       { path: '*', element: <NotFoundPage /> },
     ],
   },

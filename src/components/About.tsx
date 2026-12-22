@@ -4,12 +4,12 @@ export default function About() {
   const { ref, inView } = useInView<HTMLDivElement>();
 
   return (
-    <section id="about" className="bg-light/80 py-16 md:py-24">
+    <section id="about" className="bg-transparent py-16 md:py-24">
       <div className="container-site grid md:grid-cols-2 gap-12 items-center">
         <div
           ref={ref}
           className={`transition-all duration-700 ${
-            inView ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-10'
+            inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
           }`}
         >
           <h2 className="text-3xl md:text-4xl font-black mb-6">О нас</h2>
@@ -26,7 +26,7 @@ export default function About() {
         </div>
         <div
           className={`rounded-card overflow-hidden shadow-cardLg transition-all duration-700 ${
-            inView ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-10'
+            inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
           }`}
         >
           <img

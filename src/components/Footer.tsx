@@ -1,99 +1,190 @@
 import { contacts } from '../data/contacts';
 
+const iconClass = 'mt-0.5 h-5 w-5 flex-shrink-0 text-primary';
+
+function MapPinIcon() {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      fill="none"
+      viewBox="0 0 24 24"
+      strokeWidth={1.5}
+      stroke="currentColor"
+      className={iconClass}
+      aria-hidden="true"
+    >
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
+      />
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"
+      />
+    </svg>
+  );
+}
+
+function PhoneIcon() {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      fill="none"
+      viewBox="0 0 24 24"
+      strokeWidth={1.5}
+      stroke="currentColor"
+      className={iconClass}
+      aria-hidden="true"
+    >
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z"
+      />
+    </svg>
+  );
+}
+
+function ClockIcon() {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      fill="none"
+      viewBox="0 0 24 24"
+      strokeWidth={1.5}
+      stroke="currentColor"
+      className={iconClass}
+      aria-hidden="true"
+    >
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+      />
+    </svg>
+  );
+}
+
+function MailIcon() {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      fill="none"
+      viewBox="0 0 24 24"
+      strokeWidth={1.5}
+      stroke="currentColor"
+      className="h-5 w-5 flex-shrink-0 text-primary"
+      aria-hidden="true"
+    >
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"
+      />
+    </svg>
+  );
+}
+
 export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="text-body">
-      <div className="bg-dark py-12">
-        <div className="container-site grid gap-10 md:grid-cols-3">
-          <div>
-            <h2 className="text-base font-bold mb-4 text-white">Связь с нами</h2>
-            <ul className="space-y-3 text-sm font-bold">
-              <li className="flex items-start gap-3">
-                <span className="text-primary text-lg">📍</span>
-                <span>{contacts.address}</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <span className="text-primary text-lg">📞</span>
-                <a
-                  href={`tel:${contacts.phone1Href}`}
-                  className="hover:text-white transition"
-                >
-                  {contacts.phone1}
-                </a>
-              </li>
-              <li className="flex items-start gap-3">
-                <span className="text-primary text-lg">📞</span>
-                <a
-                  href={`tel:${contacts.phone2Href}`}
-                  className="hover:text-white transition"
-                >
-                  {contacts.phone2}
-                </a>
-              </li>
-              <li className="flex items-start gap-3">
-                <span className="text-primary text-lg">🕐</span>
-                <span>{contacts.hours}</span>
-              </li>
-            </ul>
-            <a
-              href={`mailto:${contacts.email}`}
-              className="inline-block mt-4 text-base font-bold hover:text-white transition"
-            >
-              {contacts.email}
-            </a>
-          </div>
+    <footer className="border-t border-line bg-surface-soft text-muted">
+      <div className="container-site grid gap-10 py-12 md:grid-cols-3">
+        <div>
+          <h2 className="mb-4 text-base font-bold text-ink">Связь с нами</h2>
+          <ul className="space-y-3 text-sm font-bold">
+            <li className="flex items-start gap-3">
+              <MapPinIcon />
+              <span className="text-ink">{contacts.address}</span>
+            </li>
+            <li className="flex items-start gap-3">
+              <PhoneIcon />
+              <a
+                href={`tel:${contacts.phone1Href}`}
+                className="text-ink transition hover:text-primary"
+              >
+                {contacts.phone1}
+              </a>
+            </li>
+            <li className="flex items-start gap-3">
+              <PhoneIcon />
+              <a
+                href={`tel:${contacts.phone2Href}`}
+                className="text-ink transition hover:text-primary"
+              >
+                {contacts.phone2}
+              </a>
+            </li>
+            <li className="flex items-start gap-3">
+              <ClockIcon />
+              <span className="text-ink">{contacts.hours}</span>
+            </li>
+          </ul>
+          <a
+            href={`mailto:${contacts.email}`}
+            className="mt-4 inline-flex items-center gap-2 text-base font-bold text-ink transition hover:text-primary"
+          >
+            <MailIcon />
+            {contacts.email}
+          </a>
+        </div>
 
-          <div>
-            <h2 className="text-base font-bold mb-4 text-white">Разделы</h2>
-            <ul className="space-y-2 text-sm font-bold">
-              <li>
-                <a href="/#about" className="hover:text-white transition">
-                  О нас
-                </a>
-              </li>
-              <li>
-                <a href="/#mision" className="hover:text-white transition">
-                  Наша миссия
-                </a>
-              </li>
-              <li>
-                <a href="/#faq" className="hover:text-white transition">
-                  Вопросы и ответы
-                </a>
-              </li>
-              <li>
-                <a href="/privacy" className="hover:text-white transition">
-                  Политика конфиденциальности
-                </a>
-              </li>
-            </ul>
-          </div>
+        <div>
+          <h2 className="mb-4 text-base font-bold text-ink">Разделы</h2>
+          <ul className="space-y-2 text-sm font-bold">
+            <li>
+              <a href="/#about" className="text-ink transition hover:text-primary">
+                О нас
+              </a>
+            </li>
+            <li>
+              <a href="/#process" className="text-ink transition hover:text-primary">
+                Как мы работаем
+              </a>
+            </li>
+            <li>
+              <a href="/#mision" className="text-ink transition hover:text-primary">
+                Наша миссия
+              </a>
+            </li>
+            <li>
+              <a href="/#faq" className="text-ink transition hover:text-primary">
+                Вопросы и ответы
+              </a>
+            </li>
+            <li>
+              <a href="/privacy" className="text-ink transition hover:text-primary">
+                Политика конфиденциальности
+              </a>
+            </li>
+          </ul>
+        </div>
 
-          <div>
-            <h2 className="text-base font-bold mb-4 text-white">О компании</h2>
-            <p className="text-sm leading-relaxed">
-              Комплексный ремонт квартир и коммерческих помещений под ключ в
-              Симферополе и Симферопольском районе. Бесплатный выезд замерщика,
-              гарантия 5 лет.
-            </p>
-            <a
-              href="/#about"
-              className="inline-block mt-4 text-sm font-bold text-white hover:text-primary transition"
-            >
-              Подробнее о нас →
-            </a>
-            <p className="mt-6 text-sm font-bold text-white">{contacts.owner}</p>
-            <p className="text-xs text-gray-400">ИНН {contacts.inn}</p>
-          </div>
+        <div>
+          <h2 className="mb-4 text-base font-bold text-ink">О компании</h2>
+          <p className="text-sm leading-relaxed text-muted">
+            Комплексный ремонт квартир и коммерческих помещений под ключ в
+            Симферополе и Симферопольском районе. Бесплатный выезд замерщика,
+            гарантия 5 лет.
+          </p>
+          <a
+            href="/#about"
+            className="mt-4 inline-block text-sm font-bold text-ink transition hover:text-primary"
+          >
+            Подробнее о нас →
+          </a>
+          <p className="mt-6 text-sm font-bold text-ink">{contacts.owner}</p>
+          <p className="text-xs text-muted">ИНН {contacts.inn}</p>
         </div>
       </div>
 
-      <div className="bg-darker py-4">
-        <div className="container-site flex flex-col gap-2 text-sm text-gray-400 sm:flex-row sm:items-center sm:justify-between">
+      <div className="border-t border-line py-4">
+        <div className="container-site flex flex-col gap-2 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>© {year} СимфИнвестСтрой. Все права защищены.</p>
-          <a href="/privacy" className="hover:text-white transition">
+          <a href="/privacy" className="transition hover:text-primary">
             Политика конфиденциальности
           </a>
         </div>

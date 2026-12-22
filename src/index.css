@@ -10,6 +10,14 @@
   --color-accent: #f16583;
   --color-light: #fafbfc;
 
+  /* Семантические цвета для светлой/тёмной темы */
+  --color-surface: #ffffff;
+  --color-surface-soft: #f6f8fc;
+  --color-ink: #31404a;
+  --color-muted: #6b7280;
+  --color-line: #e6ebf3;
+  --color-inverse: #31404a;
+
   /* Шрифт */
   --font-sans: "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif;
 
@@ -26,12 +34,27 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    background-color: #f6f8fc;
+    color-scheme: light;
   }
   body {
-    @apply font-sans text-body bg-white antialiased;
-    background-image: url('/images/background.webp');
-    background-size: cover;
+    @apply font-sans text-body antialiased;
+    background-color: #f6f8fc;
+    background-image:
+      radial-gradient(60rem 42rem at 6% -12%, rgba(81, 108, 169, 0.38), transparent 62%),
+      radial-gradient(46rem 36rem at 104% 12%, rgba(241, 101, 131, 0.24), transparent 58%),
+      radial-gradient(52rem 40rem at 50% 112%, rgba(49, 64, 74, 0.16), transparent 65%),
+      linear-gradient(180deg, #fafbfe 0%, #edf0f7 100%);
     background-repeat: no-repeat;
+    background-size: 170% 170%, 170% 170%, 170% 170%, 100% 100%;
+    background-position: 0% 0%, 100% 0%, 50% 100%, 0 0;
+    background-attachment: fixed;
+    animation: bg-shift 28s ease-in-out infinite alternate;
+  }
+  @media (max-width: 768px) {
+    body {
+      background-attachment: scroll;
+    }
   }
   h1, h2, h3, h4, h5, h6 {
     @apply font-bold text-dark;
@@ -79,3 +102,105 @@
 .swiper-button-prev, .swiper-button-next { color: #fff; }
 .swiper-pagination-bullet { background: #fff; opacity: .7; }
 .swiper-pagination-bullet-active { opacity: 1; box-shadow: 0 0 0 4px rgba(255,255,255,.3); }
+
+/* ---------- Тёмная тема ---------- */
+
+html[data-theme="dark"] {
+  --color-surface: #0f172a;
+  --color-surface-soft: #111c2e;
+  --color-ink: #e6edf7;
+  --color-muted: #9aa8bd;
+  --color-line: #243147;
+  --color-inverse: #0b1220;
+  color-scheme: dark;
+}
+
+html[data-theme="dark"] body {
+  background-color: #0b1220;
+  background-image:
+    radial-gradient(60rem 42rem at 6% -12%, rgba(81, 108, 169, 0.45), transparent 62%),
+    radial-gradient(46rem 36rem at 104% 12%, rgba(241, 101, 131, 0.22), transparent 58%),
+    radial-gradient(52rem 40rem at 50% 112%, rgba(0, 0, 0, 0.45), transparent 65%),
+    linear-gradient(180deg, #0b1220 0%, #101a2c 100%);
+  color: var(--color-muted);
+}
+
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] h4,
+html[data-theme="dark"] h5,
+html[data-theme="dark"] h6 {
+  color: var(--color-ink);
+}
+
+html[data-theme="dark"] .text-ink {
+  color: var(--color-ink);
+}
+html[data-theme="dark"] .text-muted {
+  color: var(--color-muted);
+}
+
+html[data-theme="dark"] .bg-white {
+  background-color: var(--color-surface);
+}
+html[data-theme="dark"] .bg-light {
+  background-color: var(--color-surface-soft);
+}
+html[data-theme="dark"] [class*="bg-light/80"] {
+  background-color: rgba(17, 28, 46, 0.65);
+}
+html[data-theme="dark"] .text-dark {
+  color: var(--color-ink);
+}
+html[data-theme="dark"] .text-body {
+  color: var(--color-muted);
+}
+html[data-theme="dark"] .border-light {
+  border-color: var(--color-line);
+}
+html[data-theme="dark"] .bg-gray-100 {
+  background-color: #1a2740;
+}
+html[data-theme="dark"] .text-primary {
+  color: #9db3e0;
+}
+html[data-theme="dark"] .form-input {
+  background-color: #111c2e;
+  border-color: #243147;
+  color: #e6edf7;
+}
+html[data-theme="dark"] .form-input::placeholder {
+  color: #7f8da6;
+}
+
+.theme-logo-light {
+  display: block;
+}
+.theme-logo-dark {
+  display: none;
+}
+html[data-theme="dark"] .theme-logo-light {
+  display: none;
+}
+html[data-theme="dark"] .theme-logo-dark {
+  display: block;
+}
+
+@keyframes bg-shift {
+  0% {
+    background-position: 0% 0%, 100% 0%, 50% 100%, 0 0;
+  }
+  50% {
+    background-position: 18% 12%, 82% 18%, 46% 88%, 0 0;
+  }
+  100% {
+    background-position: 4% 20%, 96% 6%, 54% 96%, 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    animation: none;
+  }
+}

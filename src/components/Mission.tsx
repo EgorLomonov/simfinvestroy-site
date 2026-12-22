@@ -39,8 +39,7 @@ export default function Mission() {
     <section id="mision" className="bg-light/80 py-16">
       <div className="container-site grid md:grid-cols-2 gap-12">
         <div>
-          <h2 className="text-3xl md:text-4xl font-black mb-6 flex items-center gap-3">
-            <span className="text-primary text-5xl">🎯</span>
+          <h2 className="text-3xl md:text-4xl font-black mb-6">
             Наша миссия
           </h2>
           <p className="text-lg text-dark mb-6">
