@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /send.php
-
-Sitemap: https://simf-invest-stroy.ru/sitemap.xml

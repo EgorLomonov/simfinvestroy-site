@@ -4,6 +4,7 @@ import Seo from '../components/Seo';
 import HowWeWork from '../components/HowWeWork';
 import { contacts } from '../data/contacts';
 import { getService, services } from '../data/services';
+import { serviceDetails } from '../data/serviceDetails';
 import { SITE_URL } from '../data/site';
 
 interface ServicePageProps {
@@ -20,8 +21,7 @@ export default function ServicePage({ slug }: ServicePageProps) {
 
   if (!service) return null;
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
+  const serviceNode = {
     '@type': 'Service',
     name: service.h1,
     description: service.seoDescription,
@@ -42,6 +42,43 @@ export default function ServicePage({ slug }: ServicePageProps) {
     },
   };
 
+  const structuredData = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      serviceNode,
+      {
+        '@type': 'FAQPage',
+        mainEntity: service.faq.map((item) => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: item.answer,
+          },
+        })),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Главная',
+            item: `${SITE_URL}/`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: service.navLabel,
+            item: `${SITE_URL}/${service.slug}`,
+          },
+        ],
+      },
+    ],
+  };
+
+  const details = serviceDetails[service.slug];
+
   return (
     <>
       <Seo
@@ -50,7 +87,7 @@ export default function ServicePage({ slug }: ServicePageProps) {
         canonical={`${SITE_URL}/${service.slug}`}
       />
       <Helmet>
-        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
+        <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
       </Helmet>
 
       <section className="pt-40 pb-16">
@@ -100,6 +137,32 @@ export default function ServicePage({ slug }: ServicePageProps) {
           </div>
         </div>
       </section>
+
+      {details && (
+        <section className="py-16">
+          <div className="container-site max-w-3xl">
+            <h2 className="mb-6 text-2xl font-black md:text-3xl">
+              Подробнее об услуге
+            </h2>
+            <div className="space-y-4 leading-relaxed text-body">
+              {details.paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+            <h3 className="mb-3 mt-8 text-xl font-bold text-dark">
+              Что влияет на стоимость
+            </h3>
+            <ul className="space-y-2">
+              {details.priceFactors.map((item) => (
+                <li key={item} className="flex gap-3 text-body">
+                  <span className="font-bold text-accent">✓</span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       <section className="bg-light/80 py-16">
         <div className="container-site">
