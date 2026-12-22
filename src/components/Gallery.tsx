@@ -56,9 +56,6 @@ export default function Gallery() {
                   decoding="async"
                   className="h-52 w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                <span className="absolute left-3 top-3 rounded-md bg-white/90 px-2 py-1 text-xs font-semibold text-ink">
-                  DEMO
-                </span>
               </button>
               <div className="p-5">
                 <h3 className="text-lg font-bold text-ink">{p.title}</h3>
