@@ -366,7 +366,7 @@ if (strlen($digits) < 10 || strlen($digits) > 15) {
 if (mb_strlen($city) < 2) {
     $errors['city'] = 'Укажите город';
 }
-if ($area < 1 || $area > 1000) {
+if ($areaRaw !== '' && ($area < 1 || $area > 1000)) {
     $errors['kvm'] = 'Укажите площадь от 1 до 1000 м²';
 }
 if (preg_match('/https?:\/\/|www\.|<\/?a[\s>]/i', $name . ' ' . $city . ' ' . $page)) {
@@ -376,20 +376,23 @@ if ($errors) {
     respond(422, ['error' => 'Проверьте поля формы', 'fields' => $errors]);
 }
 
-$areaLabel = rtrim(rtrim(number_format($area, 1, '.', ''), '0'), '.');
+$areaLabel = $areaRaw !== '' ? rtrim(rtrim(number_format($area, 1, '.', ''), '0'), '.') : '';
 $subject = 'Заявка с сайта: ' . $name . ', ' . $phone;
-$message = implode("\n", [
+$messageLines = [
     'Новая заявка с сайта',
     '',
     'Имя: ' . $name,
     'Телефон: ' . $phone,
     'Город: ' . $city,
-    'Площадь: ' . $areaLabel . ' м²',
-    '',
-    'Страница: ' . ($page !== '' ? $page : '/'),
-    'Время: ' . date('d.m.Y H:i'),
-    'IP: ' . $ip,
-]);
+];
+if ($areaLabel !== '') {
+    $messageLines[] = 'Площадь: ' . $areaLabel . ' м²';
+}
+$messageLines[] = '';
+$messageLines[] = 'Страница: ' . ($page !== '' ? $page : '/');
+$messageLines[] = 'Время: ' . date('d.m.Y H:i');
+$messageLines[] = 'IP: ' . $ip;
+$message = implode("\n", $messageLines);
 
 $emailResult = send_email($emailCfg, $subject, $message);
 $maxResult = send_max($maxCfg, $message);

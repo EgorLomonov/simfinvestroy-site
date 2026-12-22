@@ -37,9 +37,9 @@ npm run lint     # oxlint
 
 ```
 src/
-  components/      Header, Footer, Hero, ServicesLinks, Pricing, About,
-                   HowWeWork, Gallery, Mission, ParallaxCTA, Faq,
-                   RequestForm, RequestModal, ThemeToggle, Seo, MobileCallBar
+  components/      Header, Footer, Hero, Advantages, Calculator, ServicesLinks,
+                   WhyUs, HowWeWork, Gallery, LeadForm, ThemeToggle, Seo,
+                   RequestForm, RequestModal, MobileCallBar
   data/            contacts.ts, site.ts, services.ts, serviceDetails.ts,
                    pricing.ts, gallery.ts, slider.ts, faq.ts
   lib/             requests.ts, phone.ts, metrica.ts, theme.ts
@@ -57,11 +57,13 @@ config.php         секреты, лежит ВНЕ корня сайта (giti
   и, если задан `token`/`chat_id`, в MAX; пишет `requests.log`.
 - `config.php` лежит на уровень выше корня сайта, в git не попадает.
   Поля: `email.to/from/smtp`, `max.token/chat_id`, `allowed_origins`, `log_file`.
-- Формат формы: `{ name, phone, city, kvm, page, ts, website }`.
+- Формат формы: `{ name, phone, city, kvm, page, ts, website }` (площадь `kvm` необязательна).
+- Мессенджеры WhatsApp/Telegram — поля в `contacts.ts`; иконки в шапке скрыты, пока ссылки пустые.
 - Старый формат `{ text }` временно поддерживается в `send.php`.
 
 ## Тема (светлая/тёмная)
 
+- Тёплая бежево-оливковая палитра, шрифт Manrope (подключается в `index.html`).
 - Переключатель в шапке (`ThemeToggle`), состояние в `localStorage['theme']`,
   применяется до отрисовки инлайн-скриптом в `index.html`.
 - Семантические цвета в `@theme`: `--color-surface`, `--color-ink`,

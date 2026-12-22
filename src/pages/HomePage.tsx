@@ -1,23 +1,15 @@
-import { useOutletContext } from 'react-router-dom';
 import Hero from '../components/Hero';
+import Advantages from '../components/Advantages';
+import Calculator from '../components/Calculator';
 import ServicesLinks from '../components/ServicesLinks';
-import Pricing from '../components/Pricing';
-import About from '../components/About';
+import WhyUs from '../components/WhyUs';
 import HowWeWork from '../components/HowWeWork';
 import Gallery from '../components/Gallery';
-import Mission from '../components/Mission';
-import ParallaxCTA from '../components/ParallaxCTA';
-import Faq from '../components/Faq';
+import LeadForm from '../components/LeadForm';
 import Seo from '../components/Seo';
 import { SITE_URL } from '../data/site';
 
-interface RootContext {
-  openModal: () => void;
-}
-
 export default function HomePage() {
-  const { openModal } = useOutletContext<RootContext>();
-
   return (
     <>
       <Seo
@@ -25,15 +17,14 @@ export default function HomePage() {
         description="Комплексный ремонт квартир и коммерческих помещений под ключ. Бесплатный вызов замерщика, гарантия 5 лет, качественные материалы."
         canonical={`${SITE_URL}/`}
       />
-      <Hero onOpenModal={openModal} />
+      <Hero />
+      <Advantages />
+      <Calculator />
       <ServicesLinks />
-      <Pricing />
-      <About />
+      <WhyUs />
       <HowWeWork />
       <Gallery />
-      <Mission />
-      <ParallaxCTA onOpenModal={openModal} />
-      <Faq />
+      <LeadForm />
     </>
   );
 }

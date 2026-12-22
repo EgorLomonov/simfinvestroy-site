@@ -136,8 +136,13 @@ export default function Footer() {
           <h2 className="mb-4 text-base font-bold text-ink">Разделы</h2>
           <ul className="space-y-2 text-sm font-bold">
             <li>
-              <a href="/#about" className="text-ink transition hover:text-primary">
-                О нас
+              <a href="/#services" className="text-ink transition hover:text-primary">
+                Наши услуги
+              </a>
+            </li>
+            <li>
+              <a href="/#calculator" className="text-ink transition hover:text-primary">
+                Калькулятор ремонта
               </a>
             </li>
             <li>
@@ -146,13 +151,8 @@ export default function Footer() {
               </a>
             </li>
             <li>
-              <a href="/#mision" className="text-ink transition hover:text-primary">
-                Наша миссия
-              </a>
-            </li>
-            <li>
-              <a href="/#faq" className="text-ink transition hover:text-primary">
-                Вопросы и ответы
+              <a href="/#gallery" className="text-ink transition hover:text-primary">
+                Примеры работ
               </a>
             </li>
             <li>

@@ -11,7 +11,7 @@ export default function ThemeToggle() {
       onClick={() => setTheme(toggleTheme())}
       aria-label={isDark ? 'Включить светлую тему' : 'Включить тёмную тему'}
       title={isDark ? 'Светлая тема' : 'Тёмная тема'}
-      className="rounded-full p-1.5 text-white/80 transition hover:bg-white/10 hover:text-white"
+      className="rounded-full p-1.5 text-ink transition hover:bg-line/70 hover:text-primary"
     >
       {isDark ? (
         <svg

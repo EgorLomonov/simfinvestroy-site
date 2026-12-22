@@ -42,4 +42,6 @@ export interface Contacts {
   inn: string;
   owner: string;
   hours: string;
+  whatsapp: string;
+  telegram: string;
 }

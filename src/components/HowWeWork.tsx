@@ -21,43 +21,38 @@ const steps = [
   },
 ];
 
-const guarantees = [
-  { value: '5 лет', label: 'гарантия на все работы по договору' },
-  { value: 'Смета', label: 'фиксированная стоимость без скрытых доплат' },
-  { value: 'KNAUF · ABB · BIOFA', label: 'материалы закупаем и доставляем сами' },
-];
-
 export default function HowWeWork() {
   return (
-    <section id="process" className="bg-white py-16 md:py-24">
+    <section id="process" className="py-14 md:py-20">
       <div className="container-site">
-        <h2 className="text-3xl md:text-4xl font-black mb-4">
+        <h2 className="mb-3 text-3xl font-extrabold md:text-4xl">
           Как мы работаем
         </h2>
-        <p className="text-lg text-body max-w-2xl mb-10">
+        <p className="mb-10 max-w-2xl text-base text-body md:text-lg">
           Прозрачный процесс от первой заявки до приёмки — вы всегда знаете, что
           происходит на объекте.
         </p>
 
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6">
           {steps.map((step, index) => (
-            <div key={step.title}>
-              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary text-lg font-bold text-white">
-                {index + 1}
+            <div key={step.title} className="relative">
+              <div className="flex items-center gap-3">
+                <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-primary text-base font-bold text-white">
+                  {index + 1}
+                </span>
+                <h3 className="text-lg font-bold text-ink">{step.title}</h3>
               </div>
-              <h3 className="text-lg font-bold mb-2">{step.title}</h3>
-              <p className="text-sm text-body leading-relaxed">{step.text}</p>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-12 grid gap-6 rounded-card bg-dark p-6 text-white sm:grid-cols-3 md:p-8">
-          {guarantees.map((item) => (
-            <div key={item.value}>
-              <div className="text-lg md:text-xl font-black text-accent">
-                {item.value}
-              </div>
-              <p className="mt-1 text-sm text-white/75">{item.label}</p>
+              <p className="mt-3 text-sm leading-relaxed text-muted">
+                {step.text}
+              </p>
+              {index < steps.length - 1 && (
+                <span
+                  className="absolute -right-4 top-5 hidden text-xl text-primary lg:block"
+                  aria-hidden="true"
+                >
+                  →
+                </span>
+              )}
             </div>
           ))}
         </div>
