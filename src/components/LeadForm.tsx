@@ -1,10 +1,12 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { sendRequest } from '../lib/requests';
 import { reachGoal } from '../lib/metrica';
 import { formatPhone } from '../lib/phone';
+
+const objectTypes = ['Квартира', 'Частный дом', 'Коммерческое помещение'];
 
 const leadSchema = z.object({
   name: z
@@ -15,6 +17,8 @@ const leadSchema = z.object({
   phone: z
     .string()
     .refine((v) => v.replace(/\D/g, '').length === 11, 'Введите номер полностью'),
+  objectType: z.string().min(1, 'Выберите тип объекта'),
+  comment: z.string().max(500, 'Слишком длинный комментарий'),
   consent: z
     .boolean()
     .refine((v) => v === true, 'Нужно согласие на обработку персональных данных'),
@@ -23,7 +27,16 @@ const leadSchema = z.object({
 
 type LeadValues = z.infer<typeof leadSchema>;
 
-export default function LeadForm() {
+interface LeadFormProps {
+  prefill?: {
+    area: number;
+    typeLabel: string;
+    pricePerM: number;
+    materials: boolean;
+  } | null;
+}
+
+export default function LeadForm({ prefill }: LeadFormProps) {
   const [serverError, setServerError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
   const startedAt = useRef(Date.now());
@@ -33,12 +46,30 @@ export default function LeadForm() {
     control,
     handleSubmit,
     reset,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm<LeadValues>({
     resolver: zodResolver(leadSchema),
     mode: 'onTouched',
-    defaultValues: { name: '', phone: '', consent: false, website: '' },
+    defaultValues: {
+      name: '',
+      phone: '',
+      objectType: '',
+      comment: '',
+      consent: false,
+      website: '',
+    },
   });
+
+  useEffect(() => {
+    if (prefill) {
+      setValue(
+        'comment',
+        `Площадь: ${prefill.area} м², вид: ${prefill.typeLabel} (${prefill.pricePerM} ₽/м²)${prefill.materials ? ', материалы включены' : ''}`,
+        { shouldDirty: true }
+      );
+    }
+  }, [prefill, setValue]);
 
   const submit = async (values: LeadValues) => {
     setServerError(null);
@@ -49,6 +80,8 @@ export default function LeadForm() {
         phone: values.phone,
         city: 'Симферополь',
         kvm: '',
+        objectType: values.objectType,
+        comment: values.comment.trim(),
         page: window.location.pathname,
         ts: startedAt.current,
         website: values.website,
@@ -69,20 +102,16 @@ export default function LeadForm() {
   return (
     <section id="lead" className="py-14 md:py-20">
       <div className="container-site">
-        <div className="mx-auto max-w-2xl rounded-card border border-line bg-surface p-6 text-center shadow-card md:p-10">
+        <div className="mx-auto max-w-2xl rounded-card border border-line bg-surface p-6 shadow-card md:p-10">
           <h2 className="text-2xl font-extrabold text-ink md:text-3xl">
-            Узнайте стоимость вашего ремонта
+            Оставьте заявку
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-muted">
-            Оставьте контакты — перезвоним, ответим на вопросы и рассчитаем
+            Опишите задачу — перезвоним, ответим на вопросы и рассчитаем точную
             смету.
           </p>
 
-          <form
-            className="mt-8 text-left"
-            onSubmit={handleSubmit(submit)}
-            noValidate
-          >
+          <form className="mt-8" onSubmit={handleSubmit(submit)} noValidate>
             <div className="space-y-3">
               <div>
                 <input
@@ -127,6 +156,46 @@ export default function LeadForm() {
                 {errors.phone && (
                   <p className="mt-1 px-1 text-xs text-red-500">
                     {errors.phone.message}
+                  </p>
+                )}
+              </div>
+
+              <div>
+                <select
+                  {...register('objectType')}
+                  className="form-input"
+                  disabled={isSubmitting}
+                  aria-invalid={!!errors.objectType}
+                  defaultValue=""
+                >
+                  <option value="" disabled>
+                    Тип объекта
+                  </option>
+                  {objectTypes.map((t) => (
+                    <option key={t} value={t}>
+                      {t}
+                    </option>
+                  ))}
+                </select>
+                {errors.objectType && (
+                  <p className="mt-1 px-1 text-xs text-red-500">
+                    {errors.objectType.message}
+                  </p>
+                )}
+              </div>
+
+              <div>
+                <textarea
+                  {...register('comment')}
+                  className="form-input min-h-24 resize-y"
+                  placeholder="Комментарий (необязательно)"
+                  rows={3}
+                  maxLength={500}
+                  disabled={isSubmitting}
+                />
+                {errors.comment && (
+                  <p className="mt-1 px-1 text-xs text-red-500">
+                    {errors.comment.message}
                   </p>
                 )}
               </div>
@@ -191,7 +260,7 @@ export default function LeadForm() {
                 className="btn btn-primary w-full"
                 disabled={isSubmitting}
               >
-                {isSubmitting ? 'Отправка…' : 'Получить расчёт →'}
+                {isSubmitting ? 'Отправка…' : 'Отправить заявку'}
               </button>
             </div>
           </form>

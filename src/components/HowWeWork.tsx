@@ -1,23 +1,27 @@
 const steps = [
   {
     title: 'Заявка',
-    text: 'Оставляете заявку на сайте или звоните — уточняем задачу и отвечаем на вопросы.',
+    text: 'Оставляете заявку на сайте или звоните — уточняем задачу.',
   },
   {
     title: 'Замер',
-    text: 'Бесплатно приезжаем на объект в удобное время и оцениваем объём работ.',
+    text: 'Бесплатно приезжаем на объект и оцениваем объём работ.',
   },
   {
-    title: 'Смета и договор',
-    text: 'Готовим расчёт в течение 24 часов и фиксируем стоимость в договоре.',
+    title: 'Смета',
+    text: 'Готовим подробный расчёт с разбивкой по этапам.',
+  },
+  {
+    title: 'Договор',
+    text: 'Фиксируем стоимость, сроки и гарантию в договоре.',
   },
   {
     title: 'Ремонт',
-    text: 'Работаем по этапам, закупаем и доставляем материалы, держим вас в курсе.',
+    text: 'Работаем по этапам, закупаем материалы и держим вас в курсе.',
   },
   {
-    title: 'Приёмка',
-    text: 'Проверяем результат вместе с вами, устраняем замечания и даём гарантию 5 лет.',
+    title: 'Сдача объекта',
+    text: 'Принимаем результат вместе с вами и даём гарантию 5 лет.',
   },
 ];
 
@@ -26,16 +30,18 @@ export default function HowWeWork() {
     <section id="process" className="py-14 md:py-20">
       <div className="container-site">
         <h2 className="mb-3 text-3xl font-extrabold md:text-4xl">
-          Как мы работаем
+          Этапы работы
         </h2>
         <p className="mb-10 max-w-2xl text-base text-body md:text-lg">
-          Прозрачный процесс от первой заявки до приёмки — вы всегда знаете, что
-          происходит на объекте.
+          Прозрачный процесс от первой заявки до сдачи объекта.
         </p>
 
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {steps.map((step, index) => (
-            <div key={step.title} className="relative">
+            <div
+              key={step.title}
+              className="rounded-card border border-line bg-surface p-5"
+            >
               <div className="flex items-center gap-3">
                 <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-primary text-base font-bold text-white">
                   {index + 1}
@@ -45,14 +51,6 @@ export default function HowWeWork() {
               <p className="mt-3 text-sm leading-relaxed text-muted">
                 {step.text}
               </p>
-              {index < steps.length - 1 && (
-                <span
-                  className="absolute -right-4 top-5 hidden text-xl text-primary lg:block"
-                  aria-hidden="true"
-                >
-                  →
-                </span>
-              )}
             </div>
           ))}
         </div>

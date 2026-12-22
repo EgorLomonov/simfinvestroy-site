@@ -6,6 +6,8 @@ export interface RequestPayload {
   page: string;
   ts: number;
   website: string;
+  objectType?: string;
+  comment?: string;
 }
 
 export async function sendRequest(payload: RequestPayload): Promise<void> {

@@ -1,43 +1,51 @@
-import { useInView } from '../hooks/useInView';
+const metrics = [
+  { value: '5 лет', label: 'гарантия на работы' },
+  { value: '24 ч', label: 'смета после замера' },
+  { value: '0 ₽', label: 'выезд замерщика' },
+  { value: 'KNAUF · ABB · BIOFA', label: 'материалы' },
+];
 
 export default function About() {
-  const { ref, inView } = useInView<HTMLDivElement>();
-
   return (
-    <section id="about" className="bg-transparent py-16 md:py-24">
-      <div className="container-site grid md:grid-cols-2 gap-12 items-center">
-        <div
-          ref={ref}
-          className={`transition-all duration-700 ${
-            inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-          }`}
-        >
-          <h2 className="text-3xl md:text-4xl font-black mb-6">О нас</h2>
-          <p className="text-lg text-dark leading-relaxed">
-            Наша компания специализируется на ремонте под ключ, предлагая широкий
-            спектр услуг для создания комфортного и функционального пространства.
-            Мы понимаем, что каждый проект уникален, поэтому индивидуально
-            подходим к каждому клиенту, учитывая его пожелания и потребности.
-            Наша команда профессионалов гарантирует высокое качество выполнения
-            работ, использование современных материалов и технологий, а также
-            соблюдение всех сроков. Доверьте нам свои мечты об идеальном доме, и
-            мы осуществим их с точностью и заботой!
-          </p>
-        </div>
-        <div
-          className={`rounded-card overflow-hidden shadow-cardLg transition-all duration-700 ${
-            inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-          }`}
-        >
+    <section id="about" className="py-14 md:py-20">
+      <div className="container-site grid items-center gap-10 md:grid-cols-2">
+        <div className="overflow-hidden rounded-card shadow-card">
           <img
-            src="/images/index-874x534.webp"
-            alt="О нас"
-            width={874}
-            height={534}
+            src="/images/gallery-2-1200x800-original.webp"
+            alt="Готовый ремонт квартиры"
             loading="lazy"
             decoding="async"
-            className="w-full h-auto"
+            className="h-auto w-full object-cover"
           />
+        </div>
+
+        <div>
+          <h2 className="mb-4 text-3xl font-extrabold md:text-4xl">
+            О компании
+          </h2>
+          <p className="leading-relaxed text-body">
+            «СимфИнвестСтрой» выполняет ремонт квартир и коммерческих помещений
+            под ключ в Симферополе и Симферопольском районе. Берём на себя весь
+            цикл — замер, смета, закупка материалов, работы и приёмка.
+          </p>
+          <p className="mt-4 leading-relaxed text-body">
+            Работаем по договору, с прорабом на объекте и фиксированной сметой.
+            Материалы — KNAUF, ABB, BIOFA. Гарантия на все работы — 5 лет.
+          </p>
+
+          <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
+            {metrics.map((m) => (
+              <div
+                key={m.value}
+                className="rounded-card border border-line bg-surface p-4 text-center"
+              >
+                <div className="text-lg font-extrabold text-primary">
+                  {m.value}
+                </div>
+                <div className="mt-1 text-xs text-muted">{m.label}</div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

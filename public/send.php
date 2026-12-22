@@ -353,6 +353,8 @@ $phone = clean_text($data['phone'] ?? '', 30);
 $city = clean_text($data['city'] ?? '', 60);
 $areaRaw = clean_text($data['kvm'] ?? '', 12);
 $page = clean_text($data['page'] ?? '', 200);
+$objectType = clean_text($data['objectType'] ?? '', 60);
+$comment = clean_text($data['comment'] ?? '', 1000);
 $digits = preg_replace('/\D+/', '', $phone) ?? '';
 $area = (float) str_replace(',', '.', $areaRaw);
 
@@ -369,7 +371,7 @@ if (mb_strlen($city) < 2) {
 if ($areaRaw !== '' && ($area < 1 || $area > 1000)) {
     $errors['kvm'] = 'Укажите площадь от 1 до 1000 м²';
 }
-if (preg_match('/https?:\/\/|www\.|<\/?a[\s>]/i', $name . ' ' . $city . ' ' . $page)) {
+if (preg_match('/https?:\/\/|www\.|<\/?a[\s>]/i', $name . ' ' . $city . ' ' . $page . ' ' . $comment)) {
     $errors['spam'] = 'Ссылки в заявке не допускаются';
 }
 if ($errors) {
@@ -388,6 +390,12 @@ $messageLines = [
 if ($areaLabel !== '') {
     $messageLines[] = 'Площадь: ' . $areaLabel . ' м²';
 }
+if ($objectType !== '') {
+    $messageLines[] = 'Тип объекта: ' . $objectType;
+}
+if ($comment !== '') {
+    $messageLines[] = 'Комментарий: ' . $comment;
+}
 $messageLines[] = '';
 $messageLines[] = 'Страница: ' . ($page !== '' ? $page : '/');
 $messageLines[] = 'Время: ' . date('d.m.Y H:i');
@@ -404,6 +412,8 @@ log_request($logFile, [
     $phone,
     $city,
     $areaRaw,
+    $objectType,
+    $comment,
     $page,
     $emailResult[1],
     $maxResult[1],

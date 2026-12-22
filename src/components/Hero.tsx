@@ -21,7 +21,7 @@ export default function Hero() {
               Рассчитать стоимость →
             </a>
             <a href="#gallery" className="btn btn-secondary-outline">
-              Смотреть примеры работ
+              Наши работы
             </a>
           </div>
         </div>

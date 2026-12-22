@@ -130,6 +130,30 @@ export default function Footer() {
             <MailIcon />
             {contacts.email}
           </a>
+          {(contacts.whatsapp || contacts.telegram) && (
+            <div className="mt-4 flex flex-wrap gap-2">
+              {contacts.whatsapp && (
+                <a
+                  href={contacts.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-full border border-line px-4 py-1.5 text-sm font-bold text-ink transition hover:border-primary hover:text-primary"
+                >
+                  WhatsApp
+                </a>
+              )}
+              {contacts.telegram && (
+                <a
+                  href={contacts.telegram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-full border border-line px-4 py-1.5 text-sm font-bold text-ink transition hover:border-primary hover:text-primary"
+                >
+                  Telegram
+                </a>
+              )}
+            </div>
+          )}
         </div>
 
         <div>
