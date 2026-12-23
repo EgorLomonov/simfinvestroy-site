@@ -1,10 +1,5 @@
 import { useState } from 'react';
-
-const projects = [
-  { id: 1, title: 'Ремонт квартиры', image: '/images/gallery-1-1200x800-original.webp' },
-  { id: 2, title: 'Ремонт частного дома', image: '/images/gallery-3-1200x800-original.webp' },
-  { id: 3, title: 'Ремонт коммерческого помещения', image: '/images/gallery-4-1200x800-original.webp' },
-];
+import { projects } from '../data/projects';
 
 export default function Gallery() {
   const [lightbox, setLightbox] = useState<number | null>(null);
@@ -14,7 +9,7 @@ export default function Gallery() {
       <div className="container-site">
         <h2 className="mb-[13px] md:mb-[15px]">Примеры наших работ</h2>
 
-        <div className="grid gap-[12px] md:grid-cols-3 md:gap-[15px]">
+        <div className="grid gap-[12px] sm:grid-cols-2 md:grid-cols-3 md:gap-[15px]">
           {projects.map((p, i) => (
             <article
               key={p.id}
@@ -23,22 +18,42 @@ export default function Gallery() {
               <button
                 type="button"
                 onClick={() => setLightbox(i)}
-                className="group relative block h-[178px] w-full overflow-hidden md:h-[144px]"
+                className="group relative grid h-[178px] w-full grid-cols-2 overflow-hidden md:h-[144px]"
                 aria-label={`Открыть фото: ${p.title}`}
               >
                 <img
-                  src={p.image}
-                  alt={p.title}
+                  src={p.before}
+                  alt={`${p.title} — до`}
                   loading="lazy"
                   decoding="async"
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="h-full w-full border-r-[3px] border-white object-cover"
                 />
+                <img
+                  src={p.after}
+                  alt={`${p.title} — после`}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover"
+                />
+                <span className="absolute bottom-2 left-2.5 rounded-full bg-[#232320]/72 px-[11px] py-1 text-[11px] font-bold text-white">
+                  До
+                </span>
+                <span className="absolute bottom-2 right-2.5 rounded-full bg-[#232320]/72 px-[11px] py-1 text-[11px] font-bold text-white">
+                  После
+                </span>
               </button>
               <div className="flex items-center justify-between gap-2 px-3 py-2.5">
-                <strong className="text-[12px] leading-[1.25] text-ink">{p.title}</strong>
-                <span className="text-[20px] text-ink" aria-hidden="true">
+                <strong className="text-[12px] leading-[1.25] text-ink">
+                  {p.title}
+                </strong>
+                <button
+                  type="button"
+                  onClick={() => setLightbox(i)}
+                  className="text-[20px] leading-none text-ink"
+                  aria-label="Открыть фото"
+                >
                   →
-                </span>
+                </button>
               </div>
             </article>
           ))}
@@ -72,7 +87,7 @@ export default function Gallery() {
             ‹
           </button>
           <img
-            src={projects[lightbox].image}
+            src={projects[lightbox].after}
             alt={projects[lightbox].title}
             className="max-h-[85vh] max-w-full rounded-xl"
             onClick={(e) => e.stopPropagation()}
