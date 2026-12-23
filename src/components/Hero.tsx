@@ -15,11 +15,11 @@ export default function Hero() {
         <div className="w-full py-8 md:w-[49%]">
           <div className="mb-4 flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.07em] text-ink md:text-[12px]">
             <span className="h-px w-[25px] bg-ink" aria-hidden="true" />
-            Ремонт под ключ в Симферополе и Крыму
+            Ремонт под ключ
           </div>
           <h1 className="mb-4 max-w-[440px] md:mb-[17px] md:max-w-[570px]">
-            Профессиональный ремонт квартир, частных домов и коммерческих
-            помещений
+            Ремонт квартир, частных домов и коммерческих помещений в
+            Симферополе и Крыму
           </h1>
           <p className="mb-[18px] max-w-[340px] text-[14px] md:mb-[19px] md:max-w-[450px] md:text-[16px]">
             От замера и сметы до готового пространства. Качественно, в срок, с

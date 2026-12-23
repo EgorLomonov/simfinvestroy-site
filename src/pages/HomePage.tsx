@@ -7,6 +7,7 @@ import HowWeWork from '../components/HowWeWork';
 import Gallery from '../components/Gallery';
 import Calculator from '../components/Calculator';
 import LeadForm from '../components/LeadForm';
+import Reveal from '../components/Reveal';
 import Seo from '../components/Seo';
 import { SITE_URL } from '../data/site';
 
@@ -36,12 +37,12 @@ export default function HomePage() {
       />
       <Hero />
       <TrustBar />
-      <ServicesLinks />
-      <WhyUs />
-      <HowWeWork />
-      <Gallery />
-      <Calculator onGetEstimate={handleEstimate} />
-      <LeadForm prefill={prefill} />
+      <Reveal><ServicesLinks /></Reveal>
+      <Reveal><WhyUs /></Reveal>
+      <Reveal><HowWeWork /></Reveal>
+      <Reveal><Gallery /></Reveal>
+      <Reveal><Calculator onGetEstimate={handleEstimate} /></Reveal>
+      <Reveal><LeadForm prefill={prefill} /></Reveal>
     </>
   );
 }
