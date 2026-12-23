@@ -101,11 +101,13 @@ await browser.close();
 server.close();
 
 for (const [route, html] of results) {
+  // Чиним base: убираем локальный адрес пререндер-сервера из прелоада lazy-чанков.
+  const fixed = html.replaceAll(`http://127.0.0.1:${port}/`, '/');
   const out =
     route === '/'
       ? shell
       : path.join(dist, route.replace(/^\//, ''), 'index.html');
   fs.mkdirSync(path.dirname(out), { recursive: true });
-  fs.writeFileSync(out, html, 'utf8');
+  fs.writeFileSync(out, fixed, 'utf8');
   console.log('[prerender] saved', route, '->', path.relative(root, out));
 }
