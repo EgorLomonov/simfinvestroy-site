@@ -1,13 +1,12 @@
 import { useState } from 'react';
 import Hero from '../components/Hero';
+import TrustBar from '../components/TrustBar';
 import ServicesLinks from '../components/ServicesLinks';
-import About from '../components/About';
-import Gallery from '../components/Gallery';
 import WhyUs from '../components/WhyUs';
 import HowWeWork from '../components/HowWeWork';
+import Gallery from '../components/Gallery';
 import Calculator from '../components/Calculator';
 import LeadForm from '../components/LeadForm';
-import Contacts from '../components/Contacts';
 import Seo from '../components/Seo';
 import { SITE_URL } from '../data/site';
 
@@ -25,7 +24,7 @@ export default function HomePage() {
 
   const handleEstimate = (params: EstimatePrefill) => {
     setPrefill(params);
-    document.getElementById('lead')?.scrollIntoView({ behavior: 'smooth' });
+    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
@@ -36,14 +35,13 @@ export default function HomePage() {
         canonical={`${SITE_URL}/`}
       />
       <Hero />
+      <TrustBar />
       <ServicesLinks />
-      <About />
-      <Gallery />
       <WhyUs />
       <HowWeWork />
+      <Gallery />
       <Calculator onGetEstimate={handleEstimate} />
       <LeadForm prefill={prefill} />
-      <Contacts />
     </>
   );
 }

@@ -1,33 +1,32 @@
 @import "tailwindcss";
 
 @theme {
-  /* Палитра LIGHT ARCHITECTURE */
-  --color-primary: #c9b9a5;
-  --color-primary-dark: #b5a18b;
-  --color-dark: #282828;
-  --color-darker: #1f1f1f;
-  --color-body: #77736d;
-  --color-accent: #c9b9a5;
-  --color-coffee: #827467;
-  --color-light: #f1eee8;
-  --color-light-beige: #e8e1d7;
-
+  /* Палитра из simfinveststroy_design_v2.html */
+  --color-primary: #69734b;
+  --color-primary-dark: #56603d;
+  --color-dark: #171816;
+  --color-darker: #10110f;
+  --color-body: #6d6d65;
+  --color-accent: #69734b;
+  --color-cream: #f3f0e9;
+  --color-cream-2: #ebe7de;
+  --color-light: #f3f0e9;
   --color-surface: #ffffff;
   --color-surface-soft: #faf9f6;
-  --color-ink: #282828;
-  --color-muted: #77736d;
-  --color-line: #e8e5df;
-  --color-inverse: #282828;
+  --color-ink: #171816;
+  --color-muted: #6d6d65;
+  --color-line: #e4e1d9;
+  --color-inverse: #171816;
 
-  --font-sans: "Manrope", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", "Manrope", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
 
   --radius-pill: 999px;
-  --radius-card: 14px;
-  --radius-btn: 10px;
+  --radius-card: 15px;
+  --radius-btn: 12px;
 
-  --shadow-card: 0 1px 2px rgba(40, 40, 40, 0.04), 0 8px 24px rgba(40, 40, 40, 0.06);
-  --shadow-cardLg: 0 2px 4px rgba(40, 40, 40, 0.04), 0 20px 48px rgba(40, 40, 40, 0.08);
-  --shadow-soft: 0 1px 2px rgba(40, 40, 40, 0.03), 0 6px 16px rgba(40, 40, 40, 0.05);
+  --shadow-card: 0 8px 24px rgba(40, 38, 30, 0.07);
+  --shadow-cardLg: 0 3px 12px rgba(40, 38, 30, 0.05);
+  --shadow-soft: 0 3px 12px rgba(40, 38, 30, 0.04);
 }
 
 @layer base {
@@ -38,33 +37,51 @@
   body {
     @apply font-sans text-body antialiased;
     background-color: #faf9f6;
+    font-size: 16px;
+    line-height: 1.45;
   }
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-bold text-dark;
-    line-height: 1.15;
+  h1 {
+    font-size: clamp(34px, 4.2vw, 58px);
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+    font-weight: 800;
+    margin: 0;
+  }
+  h2 {
+    font-size: clamp(26px, 2.7vw, 36px);
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+    font-weight: 800;
+    margin: 0 0 22px;
+  }
+  h3 {
+    font-size: 18px;
+    line-height: 1.18;
+    font-weight: 700;
+    margin: 0;
+  }
+  p {
+    margin-top: 0;
   }
 }
 
 @layer components {
   .btn {
-    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-btn border px-6 py-3
-           text-sm font-semibold leading-none whitespace-nowrap md:text-base
-           transition-all duration-200 cursor-pointer select-none;
+    @apply inline-flex h-[52px] cursor-pointer select-none items-center justify-center gap-2.5 rounded-btn border border-transparent px-6 text-sm font-bold whitespace-nowrap transition-all duration-200;
   }
   .btn-primary {
-    @apply border-dark bg-dark text-white hover:border-darker hover:bg-darker;
+    @apply border-primary bg-primary text-white hover:-translate-y-px hover:border-primary-dark hover:bg-primary-dark;
   }
-  .btn-secondary {
-    @apply border-line bg-white text-ink hover:border-primary hover:text-primary;
+  .btn-light {
+    @apply border-[#bdb9b0] bg-white/80 text-ink hover:bg-white;
   }
   .btn-secondary-outline {
-    @apply border-ink bg-transparent text-ink hover:bg-ink hover:text-white;
+    @apply border-[#bdb9b0] bg-white/80 text-ink hover:bg-white;
   }
   .container-site {
-    @apply mx-auto max-w-[1200px] px-4 sm:px-8 lg:px-10;
+    @apply mx-auto w-full max-w-[1440px] px-[18px] sm:px-[28px] lg:px-[46px] min-[1440px]:px-[62px];
   }
   .form-input {
-    @apply w-full rounded-btn border border-line bg-white px-4 py-3 text-base text-ink
-           transition-colors placeholder:text-muted/70 focus:border-primary focus:outline-none;
+    @apply w-full rounded-[9px] border border-line bg-white px-3.5 py-2.5 text-base text-ink transition-colors placeholder:text-muted/70 focus:border-primary focus:outline-none;
   }
 }

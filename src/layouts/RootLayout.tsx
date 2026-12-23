@@ -41,7 +41,7 @@ export default function RootLayout() {
     <div className="min-h-screen flex flex-col">
       <Preloader />
       <Header />
-      <main className="flex-1">
+      <main className="flex-1" id="top">
         <Suspense
           fallback={
             <div className="min-h-screen flex items-center justify-center">
@@ -53,7 +53,7 @@ export default function RootLayout() {
         </Suspense>
       </main>
       <Footer />
-      <MobileCallBar onOpenModal={openModal} />
+      <MobileCallBar />
       <RequestModal open={modalOpen} onClose={() => setModalOpen(false)} />
     </div>
   );
