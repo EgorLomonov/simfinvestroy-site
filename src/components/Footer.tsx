@@ -57,7 +57,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="container-site grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-4">
+      <div className="container-site grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-3">
         <div>
           <h2 className="mb-4 text-base font-bold text-ink">Связь с нами</h2>
           <ul className="space-y-3 text-sm font-bold">
@@ -139,6 +139,22 @@ export default function Footer() {
           </p>
           <p className="mt-6 text-sm font-bold text-ink">{contacts.owner}</p>
           <p className="text-xs text-muted">ИНН {contacts.inn}</p>
+        </div>
+
+        <div>
+          <h2 className="mb-4 text-base font-bold text-ink">Статьи</h2>
+          <ul className="space-y-2 text-sm font-bold">
+            <li><a href="/blog/skolko-stoit-remont-kvartiry" className="text-ink transition hover:text-primary">Сколько стоит ремонт квартиры</a></li>
+            <li><a href="/blog/kosmeticheskij-ili-kapitalnyj-remont" className="text-ink transition hover:text-primary">Косметический или капитальный ремонт</a></li>
+            <li><a href="/blog/kak-vybrat-podryadchika" className="text-ink transition hover:text-primary">Как выбрать подрядчика</a></li>
+            <li><a href="/blog/chto-vhodit-v-smetu" className="text-ink transition hover:text-primary">Что входит в смету</a></li>
+            <li><a href="/blog/sroki-remonta-kvartiry" className="text-ink transition hover:text-primary">Сроки ремонта квартиры</a></li>
+            <li><a href="/blog/remont-v-novostrojke-pod-klyuch" className="text-ink transition hover:text-primary">Ремонт в новостройке</a></li>
+            <li><a href="/blog/remont-vtorichki-s-chego-nachat" className="text-ink transition hover:text-primary">Ремонт вторичного жилья</a></li>
+            <li><a href="/blog/kak-podgotovit-kvartiru-k-remontu" className="text-ink transition hover:text-primary">Подготовка к ремонту</a></li>
+            <li><a href="/blog/vybor-materialov-dlya-remonta" className="text-ink transition hover:text-primary">Выбор материалов</a></li>
+            <li><a href="/blog/etapy-remonta-kvartiry-pod-klyuch" className="text-ink transition hover:text-primary">Этапы ремонта под ключ</a></li>
+          </ul>
         </div>
       </div>
 

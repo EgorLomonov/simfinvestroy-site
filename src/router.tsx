@@ -7,6 +7,7 @@ const HomePage = lazy(() => import('./pages/HomePage'));
 const PrivacyPage = lazy(() => import('./pages/PrivacyPage'));
 const ServicePage = lazy(() => import('./pages/ServicePage'));
 const LandingPage = lazy(() => import('./pages/LandingPage'));
+const BlogPost = lazy(() => import('./pages/BlogPost'));
 
 const router = createBrowserRouter([
   {
@@ -38,6 +39,16 @@ const router = createBrowserRouter([
       { path: 'remont-v-hrushhevke', element: <LandingPage slug="remont-v-hrushhevke" /> },
       { path: 'remont-vannoj', element: <LandingPage slug="remont-vannoj" /> },
       { path: 'remont-kuhni', element: <LandingPage slug="remont-kuhni" /> },
+      { path: 'blog/skolko-stoit-remont-kvartiry', element: <BlogPost slug="skolko-stoit-remont-kvartiry" /> },
+      { path: 'blog/kosmeticheskij-ili-kapitalnyj-remont', element: <BlogPost slug="kosmeticheskij-ili-kapitalnyj-remont" /> },
+      { path: 'blog/kak-vybrat-podryadchika', element: <BlogPost slug="kak-vybrat-podryadchika" /> },
+      { path: 'blog/chto-vhodit-v-smetu', element: <BlogPost slug="chto-vhodit-v-smetu" /> },
+      { path: 'blog/sroki-remonta-kvartiry', element: <BlogPost slug="sroki-remonta-kvartiry" /> },
+      { path: 'blog/remont-v-novostrojke-pod-klyuch', element: <BlogPost slug="remont-v-novostrojke-pod-klyuch" /> },
+      { path: 'blog/remont-vtorichki-s-chego-nachat', element: <BlogPost slug="remont-vtorichki-s-chego-nachat" /> },
+      { path: 'blog/kak-podgotovit-kvartiru-k-remontu', element: <BlogPost slug="kak-podgotovit-kvartiru-k-remontu" /> },
+      { path: 'blog/vybor-materialov-dlya-remonta', element: <BlogPost slug="vybor-materialov-dlya-remonta" /> },
+      { path: 'blog/etapy-remonta-kvartiry-pod-klyuch', element: <BlogPost slug="etapy-remonta-kvartiry-pod-klyuch" /> },
       { path: '*', element: <NotFoundPage /> },
     ],
   },
