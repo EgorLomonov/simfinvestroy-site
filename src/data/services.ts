@@ -32,7 +32,7 @@ export const services: ServiceData[] = [
     price: 'от 20 000 ₽/м²',
     priceNote:
       'Точная стоимость — после бесплатного замера. Зависит от площади, состояния квартиры и выбранных материалов.',
-    image: '/images/gallery-1-1200x800-original.webp',
+    image: '/images/service-kvartiry.webp',
     featured: true,
     includes: [
       'Черновые и чистовые материалы',
@@ -167,7 +167,7 @@ export const services: ServiceData[] = [
     price: 'по запросу',
     priceNote:
       'Стоимость рассчитываем после замера и согласования проекта. Учитываем площадь, планировку и требования к инженерии.',
-    image: '/images/gallery-4-1200x800-original.webp',
+    image: '/images/service-kommercia.webp',
     featured: true,
     includes: [
       'Замер и планировочное решение',
@@ -211,7 +211,7 @@ export const services: ServiceData[] = [
     price: 'по запросу',
     priceNote:
       'Стоимость зависит от площади и состава работ. Точный расчёт — после замера.',
-    image: '/images/gallery-3-1200x800-original.webp',
+    image: '/images/service-doma.webp',
     featured: true,
     includes: [
       'Замер и оценка объекта',
