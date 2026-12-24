@@ -47,14 +47,14 @@ export default function ServicesLinks() {
                 decoding="async"
                 className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
-              <div className="absolute inset-x-0 bottom-0 flex min-h-[66px] items-center gap-2.5 bg-[#faf8f3]/97 px-[11px] py-[9px] md:min-h-[82px] md:gap-[15px] md:px-[17px] md:py-[12px]">
-                <span className="flex h-[42px] w-[42px] flex-none items-center justify-center rounded-[11px] bg-white text-primary md:h-[48px] md:w-[48px] md:rounded-[13px]">
+              <div className="absolute inset-x-0 bottom-0 flex min-h-[66px] items-center gap-2.5 bg-gradient-to-t from-[#faf8f3]/95 via-[#faf8f3]/55 to-transparent px-[11px] py-[9px] md:min-h-[82px] md:gap-[15px] md:px-[17px] md:py-[12px]">
+                <span className="flex h-[42px] w-[42px] flex-none items-center justify-center rounded-[11px] bg-white text-primary shadow-sm md:h-[48px] md:w-[48px] md:rounded-[13px]">
                   {icons[service.slug]}
                 </span>
                 <h3 className="max-w-[210px] text-[15px] text-ink md:max-w-[235px] md:text-[18px]">
                   {service.navLabel}
                 </h3>
-                <span className="ml-auto flex h-[32px] w-[32px] flex-none items-center justify-center rounded-full bg-white text-[20px] text-ink md:h-[38px] md:w-[38px] md:text-[23px]">
+                <span className="ml-auto flex h-[32px] w-[32px] flex-none items-center justify-center rounded-full bg-white text-[20px] text-ink shadow-sm md:h-[38px] md:w-[38px] md:text-[23px]">
                   →
                 </span>
               </div>
