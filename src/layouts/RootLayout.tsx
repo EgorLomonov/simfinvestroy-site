@@ -38,13 +38,13 @@ export default function RootLayout() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen-safe flex flex-col">
       <Preloader />
       <Header />
       <main className="flex-1" id="top">
         <Suspense
           fallback={
-            <div className="min-h-screen flex items-center justify-center">
+            <div className="min-h-screen-safe flex items-center justify-center">
               Загрузка…
             </div>
           }
