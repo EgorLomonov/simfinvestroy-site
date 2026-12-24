@@ -38,14 +38,14 @@ export default function ServicesLinks() {
             <Link
               key={service.slug}
               to={`/${service.slug}`}
-              className="group relative h-[175px] overflow-hidden rounded-[13px] bg-cream shadow-soft md:h-[236px] md:rounded-[15px]"
+              className="group relative h-[220px] overflow-hidden rounded-[13px] bg-cream shadow-soft md:h-[280px] md:rounded-[15px]"
             >
               <img
                 src={service.image}
                 alt={service.navLabel}
                 loading="lazy"
                 decoding="async"
-                className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                className="absolute inset-0 h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
               />
               <div className="absolute inset-x-0 bottom-0 flex min-h-[66px] items-center gap-2.5 bg-gradient-to-t from-[#faf8f3]/95 via-[#faf8f3]/55 to-transparent px-[11px] py-[9px] md:min-h-[82px] md:gap-[15px] md:px-[17px] md:py-[12px]">
                 <span className="flex h-[42px] w-[42px] flex-none items-center justify-center rounded-[11px] bg-white text-primary shadow-sm md:h-[48px] md:w-[48px] md:rounded-[13px]">
