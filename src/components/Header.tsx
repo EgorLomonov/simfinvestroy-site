@@ -27,7 +27,7 @@ export default function Header() {
             className="h-[35px] w-auto md:h-[43px]"
           />
           <span className="flex flex-col leading-none">
-            <span className="text-[16px] font-extrabold tracking-[-0.055em] text-ink md:text-[22px]">
+            <span className="whitespace-nowrap text-[15px] font-extrabold tracking-[-0.055em] text-ink md:text-[22px]">
               СимфИнвестСтрой
             </span>
             <span className="mt-[3px] text-[8px] font-semibold uppercase tracking-[0.13em] text-muted md:mt-[5px] md:text-[10px]">
@@ -39,7 +39,7 @@ export default function Header() {
         <div className="flex items-center gap-2.5 md:gap-6">
           <a
             href={`tel:${contacts.phone1Href}`}
-            className="text-[15px] font-extrabold text-ink transition hover:text-primary md:text-[18px]"
+            className="shrink-0 whitespace-nowrap text-[13px] font-extrabold text-ink transition hover:text-primary sm:text-[15px] md:text-[18px]"
           >
             {contacts.phone1}
           </a>
