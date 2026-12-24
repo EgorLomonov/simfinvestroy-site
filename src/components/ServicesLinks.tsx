@@ -46,7 +46,7 @@ export default function ServicesLinks() {
                 loading="lazy"
                 decoding="async"
                 className={`absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 ${
-                  service.slug === 'remont-ofisov' ? 'object-[center_40%]' : ''
+                  service.slug === 'remont-ofisov' ? 'object-[center_60%]' : ''
                 }`}
               />
               <div className="absolute inset-x-0 bottom-0 flex min-h-[66px] items-center gap-2.5 bg-gradient-to-t from-[#faf8f3]/95 via-[#faf8f3]/55 to-transparent px-[11px] py-[9px] md:min-h-[82px] md:gap-[15px] md:px-[17px] md:py-[12px]">
