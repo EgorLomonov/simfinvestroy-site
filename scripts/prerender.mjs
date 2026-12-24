@@ -16,6 +16,14 @@ const routes = [
   '/remont-ofisov',
   '/remont-domov',
   '/privacy',
+  '/remont-odnokomnatnoj-kvartiry',
+  '/remont-dvuhkomnatnoj-kvartiry',
+  '/remont-trehkomnatnoj-kvartiry',
+  '/remont-v-novostrojke',
+  '/remont-vtorichki',
+  '/remont-v-hrushhevke',
+  '/remont-vannoj',
+  '/remont-kuhni',
 ];
 
 if (!fs.existsSync(shell)) {

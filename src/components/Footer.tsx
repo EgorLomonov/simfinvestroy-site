@@ -57,7 +57,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="container-site grid gap-10 py-12 md:grid-cols-3">
+      <div className="container-site grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-4">
         <div>
           <h2 className="mb-4 text-base font-bold text-ink">Связь с нами</h2>
           <ul className="space-y-3 text-sm font-bold">
@@ -114,6 +114,20 @@ export default function Footer() {
             <li><a href="/#process" className="text-ink transition hover:text-primary">Как мы работаем</a></li>
             <li><a href="/#calculator" className="text-ink transition hover:text-primary">Калькулятор</a></li>
             <li><a href="/privacy" className="text-ink transition hover:text-primary">Политика конфиденциальности</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 className="mb-4 text-base font-bold text-ink">Виды ремонта</h2>
+          <ul className="space-y-2 text-sm font-bold">
+            <li><a href="/remont-odnokomnatnoj-kvartiry" className="text-ink transition hover:text-primary">Ремонт однокомнатной квартиры</a></li>
+            <li><a href="/remont-dvuhkomnatnoj-kvartiry" className="text-ink transition hover:text-primary">Ремонт двухкомнатной квартиры</a></li>
+            <li><a href="/remont-trehkomnatnoj-kvartiry" className="text-ink transition hover:text-primary">Ремонт трёхкомнатной квартиры</a></li>
+            <li><a href="/remont-v-novostrojke" className="text-ink transition hover:text-primary">Ремонт в новостройке</a></li>
+            <li><a href="/remont-vtorichki" className="text-ink transition hover:text-primary">Ремонт вторичного жилья</a></li>
+            <li><a href="/remont-v-hrushhevke" className="text-ink transition hover:text-primary">Ремонт в хрущёвке</a></li>
+            <li><a href="/remont-vannoj" className="text-ink transition hover:text-primary">Ремонт ванной</a></li>
+            <li><a href="/remont-kuhni" className="text-ink transition hover:text-primary">Ремонт кухни</a></li>
           </ul>
         </div>
 

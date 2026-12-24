@@ -5,4 +5,12 @@ export default [
   '/kapitalnyy-remont',
   '/remont-ofisov',
   '/remont-domov',
+  '/remont-odnokomnatnoj-kvartiry',
+  '/remont-dvuhkomnatnoj-kvartiry',
+  '/remont-trehkomnatnoj-kvartiry',
+  '/remont-v-novostrojke',
+  '/remont-vtorichki',
+  '/remont-v-hrushhevke',
+  '/remont-vannoj',
+  '/remont-kuhni',
 ]
