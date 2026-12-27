@@ -11,6 +11,8 @@ const BlogPost = lazy(() => import('./pages/BlogPost'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
 const ContactsPage = lazy(() => import('./pages/ContactsPage'));
 const PricePage = lazy(() => import('./pages/PricePage'));
+const ServicesIndex = lazy(() => import('./pages/ServicesIndex'));
+const BlogIndex = lazy(() => import('./pages/BlogIndex'));
 
 const router = createBrowserRouter([
   {
@@ -68,6 +70,8 @@ const router = createBrowserRouter([
       { path: 'o-kompanii', element: <AboutPage /> },
       { path: 'kontakty', element: <ContactsPage /> },
       { path: 'ceny', element: <PricePage /> },
+      { path: 'uslugi', element: <ServicesIndex /> },
+      { path: 'stati', element: <BlogIndex /> },
       { path: '*', element: <NotFoundPage /> },
     ],
   },

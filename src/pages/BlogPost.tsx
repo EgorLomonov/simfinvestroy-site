@@ -54,7 +54,7 @@ export default function BlogPost({ slug }: { slug: string }) {
           <nav className="mb-[22px] flex items-center gap-2 text-[12px] text-muted md:text-[13px]" aria-label="Хлебные крошки">
             <Link to="/" className="transition hover:text-primary">Главная</Link>
             <span aria-hidden="true">/</span>
-            <span className="text-ink">Статьи</span>
+            <Link to="/stati" className="transition hover:text-primary">Статьи</Link>
           </nav>
 
           <h1 className="mb-[16px] md:mb-[20px]">{post.title}</h1>

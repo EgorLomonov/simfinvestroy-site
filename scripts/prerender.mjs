@@ -50,6 +50,8 @@ const routes = [
   '/o-kompanii',
   '/kontakty',
   '/ceny',
+  '/uslugi',
+  '/stati',
 ];
 
 if (!fs.existsSync(shell)) {

@@ -51,9 +51,10 @@ export default function Header({ onOpenModal }: { onOpenModal: () => void }) {
           </a>
 
           <nav className="hidden flex-1 items-center justify-center gap-7 lg:flex">
-            <a href="/#services" className="text-[13px] font-semibold text-ink transition hover:text-primary">Услуги</a>
+            <a href="/uslugi" className="text-[13px] font-semibold text-ink transition hover:text-primary">Услуги</a>
             <a href="/ceny" className="text-[13px] font-semibold text-ink transition hover:text-primary">Цены</a>
             <a href="/#projects" className="text-[13px] font-semibold text-ink transition hover:text-primary">Работы</a>
+            <a href="/stati" className="text-[13px] font-semibold text-ink transition hover:text-primary">Статьи</a>
             <a href="/o-kompanii" className="text-[13px] font-semibold text-ink transition hover:text-primary">О компании</a>
             <a href="/kontakty" className="text-[13px] font-semibold text-ink transition hover:text-primary">Контакты</a>
           </nav>
@@ -121,9 +122,10 @@ export default function Header({ onOpenModal }: { onOpenModal: () => void }) {
 
           <nav className="px-4 py-4" onClick={() => setMenuOpen(false)}>
             <div className="space-y-1 border-b border-line pb-3">
-              <a href="/#services" className="block py-2 text-[16px] font-bold text-ink">Услуги</a>
+              <a href="/uslugi" className="block py-2 text-[16px] font-bold text-ink">Услуги</a>
               <a href="/ceny" className="block py-2 text-[16px] font-bold text-ink">Цены</a>
               <a href="/#projects" className="block py-2 text-[16px] font-bold text-ink">Работы</a>
+              <a href="/stati" className="block py-2 text-[16px] font-bold text-ink">Статьи</a>
               <a href="/o-kompanii" className="block py-2 text-[16px] font-bold text-ink">О компании</a>
               <a href="/kontakty" className="block py-2 text-[16px] font-bold text-ink">Контакты</a>
             </div>
