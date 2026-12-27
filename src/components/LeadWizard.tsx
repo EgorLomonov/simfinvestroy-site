@@ -374,7 +374,7 @@ export default function LeadWizard({ open, onClose }: LeadWizardProps) {
                   type="button"
                   onClick={submit}
                   disabled={submitting}
-                  className="btn btn-primary h-11 flex-1"
+                  className="btn btn-primary h-11 sm:flex-1"
                 >
                   {submitting ? 'Отправка…' : 'Получить расчёт'}
                 </button>
