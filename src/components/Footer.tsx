@@ -35,7 +35,7 @@ function MailIcon() {
   );
 }
 
-export default function Footer() {
+export default function Footer({ onOpenModal }: { onOpenModal: () => void }) {
   const year = new Date().getFullYear();
 
   return (
@@ -96,7 +96,7 @@ export default function Footer() {
             <li><a href="/#advantages" className="text-ink transition hover:text-primary">Преимущества</a></li>
             <li><a href="/#process" className="text-ink transition hover:text-primary">Как мы работаем</a></li>
             <li><a href="/#calculator" className="text-ink transition hover:text-primary">Калькулятор</a></li>
-            <li><a href="/#contact" className="text-ink transition hover:text-primary">Оставить заявку</a></li>
+            <li><button type="button" onClick={onOpenModal} className="text-ink transition hover:text-primary">Оставить заявку</button></li>
             <li><a href="/privacy" className="text-ink transition hover:text-primary">Политика конфиденциальности</a></li>
           </ul>
         </div>

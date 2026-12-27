@@ -57,7 +57,7 @@ export default function RootLayout() {
   return (
     <div className="min-h-screen-safe flex flex-col">
       <Preloader />
-      <Header />
+      <Header onOpenModal={openModal} />
       <main className="flex-1" id="top">
         <Suspense
           fallback={
@@ -69,8 +69,8 @@ export default function RootLayout() {
           <Outlet context={{ openModal }} />
         </Suspense>
       </main>
-      <Footer />
-      <MobileCallBar />
+      <Footer onOpenModal={openModal} />
+      <MobileCallBar onOpenModal={openModal} />
       <LeadWizard open={modalOpen} onClose={() => setModalOpen(false)} />
     </div>
   );

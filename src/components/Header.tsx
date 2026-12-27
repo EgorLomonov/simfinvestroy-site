@@ -16,7 +16,7 @@ function TelegramGlyph() {
   );
 }
 
-export default function Header() {
+export default function Header({ onOpenModal }: { onOpenModal: () => void }) {
   return (
     <header className="sticky top-0 z-50 h-[66px] border-b border-[#eeece7] bg-white md:h-[74px]">
       <div className="container-site flex h-full items-center justify-between gap-4">
@@ -67,9 +67,9 @@ export default function Header() {
             </a>
           )}
 
-          <a href="/#contact" className="btn btn-primary hidden h-11 min-w-[172px] sm:inline-flex">
+          <button type="button" onClick={onOpenModal} className="btn btn-primary hidden h-11 min-w-[172px] sm:inline-flex">
             Оставить заявку
-          </a>
+          </button>
         </div>
       </div>
     </header>
