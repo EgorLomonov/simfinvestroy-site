@@ -103,10 +103,19 @@ for (const route of routes) {
   const page = await browser.newPage();
   await page.setViewport({ width: 1280, height: 900 });
   try {
-    await page.goto(`http://127.0.0.1:${port}${route}`, {
-      waitUntil: 'domcontentloaded',
-      timeout: 30000,
-    });
+    let loaded = false;
+    for (let attempt = 0; attempt < 2 && !loaded; attempt++) {
+      try {
+        await page.goto(`http://127.0.0.1:${port}${route}`, {
+          waitUntil: 'domcontentloaded',
+          timeout: 90000,
+        });
+        loaded = true;
+      } catch (e) {
+        if (attempt === 1) throw e;
+        await new Promise((r) => setTimeout(r, 2000));
+      }
+    }
     await page.waitForSelector('h1', { timeout: 15000 }).catch(() => {});
     await new Promise((r) => setTimeout(r, 800));
     const html = await page.evaluate(
