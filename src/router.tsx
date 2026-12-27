@@ -8,6 +8,9 @@ const PrivacyPage = lazy(() => import('./pages/PrivacyPage'));
 const ServicePage = lazy(() => import('./pages/ServicePage'));
 const LandingPage = lazy(() => import('./pages/LandingPage'));
 const BlogPost = lazy(() => import('./pages/BlogPost'));
+const AboutPage = lazy(() => import('./pages/AboutPage'));
+const ContactsPage = lazy(() => import('./pages/ContactsPage'));
+const PricePage = lazy(() => import('./pages/PricePage'));
 
 const router = createBrowserRouter([
   {
@@ -45,6 +48,9 @@ const router = createBrowserRouter([
       { path: 'remont-gostinoj', element: <LandingPage slug="remont-gostinoj" /> },
       { path: 'remont-prihozhej', element: <LandingPage slug="remont-prihozhej" /> },
       { path: 'remont-pod-klyuch-cena', element: <LandingPage slug="remont-pod-klyuch-cena" /> },
+      { path: 'remont-kvartir-kievskij-rajon', element: <LandingPage slug="remont-kvartir-kievskij-rajon" /> },
+      { path: 'remont-kvartir-zheleznodorozhnyj-rajon', element: <LandingPage slug="remont-kvartir-zheleznodorozhnyj-rajon" /> },
+      { path: 'remont-kvartir-centralnyj-rajon', element: <LandingPage slug="remont-kvartir-centralnyj-rajon" /> },
       { path: 'blog/skolko-stoit-remont-kvartiry', element: <BlogPost slug="skolko-stoit-remont-kvartiry" /> },
       { path: 'blog/kosmeticheskij-ili-kapitalnyj-remont', element: <BlogPost slug="kosmeticheskij-ili-kapitalnyj-remont" /> },
       { path: 'blog/kak-vybrat-podryadchika', element: <BlogPost slug="kak-vybrat-podryadchika" /> },
@@ -55,6 +61,9 @@ const router = createBrowserRouter([
       { path: 'blog/kak-podgotovit-kvartiru-k-remontu', element: <BlogPost slug="kak-podgotovit-kvartiru-k-remontu" /> },
       { path: 'blog/vybor-materialov-dlya-remonta', element: <BlogPost slug="vybor-materialov-dlya-remonta" /> },
       { path: 'blog/etapy-remonta-kvartiry-pod-klyuch', element: <BlogPost slug="etapy-remonta-kvartiry-pod-klyuch" /> },
+      { path: 'o-kompanii', element: <AboutPage /> },
+      { path: 'kontakty', element: <ContactsPage /> },
+      { path: 'ceny', element: <PricePage /> },
       { path: '*', element: <NotFoundPage /> },
     ],
   },

@@ -30,6 +30,9 @@ const routes = [
   '/remont-gostinoj',
   '/remont-prihozhej',
   '/remont-pod-klyuch-cena',
+  '/remont-kvartir-kievskij-rajon',
+  '/remont-kvartir-zheleznodorozhnyj-rajon',
+  '/remont-kvartir-centralnyj-rajon',
   '/blog/skolko-stoit-remont-kvartiry',
   '/blog/kosmeticheskij-ili-kapitalnyj-remont',
   '/blog/kak-vybrat-podryadchika',
@@ -40,6 +43,9 @@ const routes = [
   '/blog/kak-podgotovit-kvartiru-k-remontu',
   '/blog/vybor-materialov-dlya-remonta',
   '/blog/etapy-remonta-kvartiry-pod-klyuch',
+  '/o-kompanii',
+  '/kontakty',
+  '/ceny',
 ];
 
 if (!fs.existsSync(shell)) {

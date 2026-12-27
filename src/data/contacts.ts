@@ -11,8 +11,8 @@ export const contacts: Contacts = {
   inn: '910206171040',
   owner: 'Эюпов Алим Диляверович',
   hours: 'Пн.–Сб. 9:00–18:00',
-  // Мессенджеры (по номеру телефона).
-  whatsapp: 'https://wa.me/79785414164',
-  telegram: 'https://t.me/+79785414164',
-  max: 'https://max.ru/+79785414164',
+  // Мессенджеры (пока не используются).
+  whatsapp: '',
+  telegram: '',
+  max: '',
 };

@@ -36,6 +36,14 @@ export default function Header({ onOpenModal }: { onOpenModal: () => void }) {
           </span>
         </a>
 
+        <nav className="hidden flex-1 items-center justify-center gap-7 lg:flex">
+          <a href="/#services" className="text-[13px] font-semibold text-ink transition hover:text-primary">Услуги</a>
+          <a href="/ceny" className="text-[13px] font-semibold text-ink transition hover:text-primary">Цены</a>
+          <a href="/#projects" className="text-[13px] font-semibold text-ink transition hover:text-primary">Работы</a>
+          <a href="/o-kompanii" className="text-[13px] font-semibold text-ink transition hover:text-primary">О компании</a>
+          <a href="/kontakty" className="text-[13px] font-semibold text-ink transition hover:text-primary">Контакты</a>
+        </nav>
+
         <div className="flex items-center gap-2.5 md:gap-6">
           <a
             href={`tel:${contacts.phone1Href}`}
@@ -64,17 +72,6 @@ export default function Header({ onOpenModal }: { onOpenModal: () => void }) {
               className="flex h-[29px] w-[29px] items-center justify-center rounded-full bg-[#2b9bd7] text-white md:h-[36px] md:w-[36px]"
             >
               <TelegramGlyph />
-            </a>
-          )}
-          {contacts.max && (
-            <a
-              href={contacts.max}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="MAX"
-              className="flex h-[29px] w-[29px] items-center justify-center rounded-full bg-[#7b3ff2] text-[10px] font-extrabold text-white md:h-[36px] md:w-[36px] md:text-[12px]"
-            >
-              M
             </a>
           )}
 
