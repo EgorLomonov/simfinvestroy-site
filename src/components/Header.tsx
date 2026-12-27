@@ -1,4 +1,7 @@
+import { useState } from 'react';
 import { contacts } from '../data/contacts';
+import { services } from '../data/services';
+import { blogPosts } from '../data/blogPosts';
 
 function WhatsAppGlyph() {
   return (
@@ -16,70 +19,139 @@ function TelegramGlyph() {
   );
 }
 
-export default function Header({ onOpenModal }: { onOpenModal: () => void }) {
+function BurgerGlyph() {
   return (
-    <header className="sticky top-0 z-50 h-[66px] border-b border-[#eeece7] bg-white md:h-[74px]">
-      <div className="container-site flex h-full items-center justify-between gap-4">
-        <a href="/" className="flex items-center gap-2.5 md:gap-[13px]">
-          <img
-            src="/images/logo-dark-310x44.png"
-            alt="СимфИнвестСтрой"
-            className="h-[35px] w-auto md:h-[43px]"
-          />
-          <span className="flex flex-col leading-none">
-            <span className="whitespace-nowrap text-[15px] font-extrabold tracking-[-0.055em] text-ink md:text-[22px]">
-              СимфИнвестСтрой
-            </span>
-            <span className="mt-[3px] text-[8px] font-semibold uppercase tracking-[0.13em] text-muted md:mt-[5px] md:text-[10px]">
-              Ремонт под ключ
-            </span>
-          </span>
-        </a>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-6 w-6" aria-hidden="true">
+      <path strokeLinecap="round" d="M4 6h16M4 12h16M4 18h16" />
+    </svg>
+  );
+}
 
-        <nav className="hidden flex-1 items-center justify-center gap-7 lg:flex">
-          <a href="/#services" className="text-[13px] font-semibold text-ink transition hover:text-primary">Услуги</a>
-          <a href="/ceny" className="text-[13px] font-semibold text-ink transition hover:text-primary">Цены</a>
-          <a href="/#projects" className="text-[13px] font-semibold text-ink transition hover:text-primary">Работы</a>
-          <a href="/o-kompanii" className="text-[13px] font-semibold text-ink transition hover:text-primary">О компании</a>
-          <a href="/kontakty" className="text-[13px] font-semibold text-ink transition hover:text-primary">Контакты</a>
-        </nav>
+export default function Header({ onOpenModal }: { onOpenModal: () => void }) {
+  const [menuOpen, setMenuOpen] = useState(false);
 
-        <div className="flex items-center gap-2.5 md:gap-6">
-          <a
-            href={`tel:${contacts.phone1Href}`}
-            className="shrink-0 whitespace-nowrap text-[13px] font-extrabold text-ink transition hover:text-primary sm:text-[15px] md:text-[18px]"
-          >
-            {contacts.phone1}
+  return (
+    <>
+      <header className="sticky top-0 z-50 h-[66px] border-b border-[#eeece7] bg-white md:h-[74px]">
+        <div className="container-site flex h-full items-center justify-between gap-4">
+          <a href="/" className="flex items-center gap-2.5 md:gap-[13px]">
+            <img
+              src="/images/logo-dark-310x44.png"
+              alt="СимфИнвестСтрой"
+              className="h-[35px] w-auto md:h-[43px]"
+            />
+            <span className="flex flex-col leading-none">
+              <span className="whitespace-nowrap text-[15px] font-extrabold tracking-[-0.055em] text-ink md:text-[22px]">
+                СимфИнвестСтрой
+              </span>
+              <span className="mt-[3px] text-[8px] font-semibold uppercase tracking-[0.13em] text-muted md:mt-[5px] md:text-[10px]">
+                Ремонт под ключ
+              </span>
+            </span>
           </a>
 
-          {contacts.whatsapp && (
-            <a
-              href={contacts.whatsapp}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="WhatsApp"
-              className="flex h-[29px] w-[29px] items-center justify-center rounded-full bg-[#20bd69] text-white md:h-[36px] md:w-[36px]"
-            >
-              <WhatsAppGlyph />
-            </a>
-          )}
-          {contacts.telegram && (
-            <a
-              href={contacts.telegram}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Telegram"
-              className="flex h-[29px] w-[29px] items-center justify-center rounded-full bg-[#2b9bd7] text-white md:h-[36px] md:w-[36px]"
-            >
-              <TelegramGlyph />
-            </a>
-          )}
+          <nav className="hidden flex-1 items-center justify-center gap-7 lg:flex">
+            <a href="/#services" className="text-[13px] font-semibold text-ink transition hover:text-primary">Услуги</a>
+            <a href="/ceny" className="text-[13px] font-semibold text-ink transition hover:text-primary">Цены</a>
+            <a href="/#projects" className="text-[13px] font-semibold text-ink transition hover:text-primary">Работы</a>
+            <a href="/o-kompanii" className="text-[13px] font-semibold text-ink transition hover:text-primary">О компании</a>
+            <a href="/kontakty" className="text-[13px] font-semibold text-ink transition hover:text-primary">Контакты</a>
+          </nav>
 
-          <button type="button" onClick={onOpenModal} className="btn btn-primary hidden h-11 min-w-[172px] sm:inline-flex">
-            Оставить заявку
-          </button>
+          <div className="flex items-center gap-2.5 md:gap-6">
+            <a
+              href={`tel:${contacts.phone1Href}`}
+              className="shrink-0 whitespace-nowrap text-[13px] font-extrabold text-ink transition hover:text-primary sm:text-[15px] md:text-[18px]"
+            >
+              {contacts.phone1}
+            </a>
+
+            {contacts.whatsapp && (
+              <a
+                href={contacts.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp"
+                className="flex h-[29px] w-[29px] items-center justify-center rounded-full bg-[#20bd69] text-white md:h-[36px] md:w-[36px]"
+              >
+                <WhatsAppGlyph />
+              </a>
+            )}
+            {contacts.telegram && (
+              <a
+                href={contacts.telegram}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Telegram"
+                className="flex h-[29px] w-[29px] items-center justify-center rounded-full bg-[#2b9bd7] text-white md:h-[36px] md:w-[36px]"
+              >
+                <TelegramGlyph />
+              </a>
+            )}
+
+            <button type="button" onClick={onOpenModal} className="btn btn-primary hidden h-11 min-w-[172px] sm:inline-flex">
+              Оставить заявку
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMenuOpen(true)}
+              aria-label="Открыть меню"
+              className="flex h-10 w-10 items-center justify-center rounded-full text-ink lg:hidden"
+            >
+              <BurgerGlyph />
+            </button>
+          </div>
         </div>
-      </div>
-    </header>
+      </header>
+
+      {menuOpen && (
+        <div className="fixed inset-0 z-[1400] overflow-y-auto bg-white lg:hidden">
+          <div className="sticky top-0 flex items-center justify-between border-b border-line bg-white px-4 py-3">
+            <span className="text-[16px] font-extrabold text-ink">Меню</span>
+            <button
+              type="button"
+              onClick={() => setMenuOpen(false)}
+              aria-label="Закрыть меню"
+              className="flex h-9 w-9 items-center justify-center rounded-full bg-cream text-[18px] leading-none text-ink"
+            >
+              ✕
+            </button>
+          </div>
+
+          <nav className="px-4 py-4" onClick={() => setMenuOpen(false)}>
+            <div className="space-y-1 border-b border-line pb-3">
+              <a href="/#services" className="block py-2 text-[16px] font-bold text-ink">Услуги</a>
+              <a href="/ceny" className="block py-2 text-[16px] font-bold text-ink">Цены</a>
+              <a href="/#projects" className="block py-2 text-[16px] font-bold text-ink">Работы</a>
+              <a href="/o-kompanii" className="block py-2 text-[16px] font-bold text-ink">О компании</a>
+              <a href="/kontakty" className="block py-2 text-[16px] font-bold text-ink">Контакты</a>
+            </div>
+
+            <div className="py-3">
+              <div className="mb-1 text-[12px] font-semibold uppercase tracking-wider text-muted">Услуги</div>
+              {services.map((s) => (
+                <a key={s.slug} href={`/${s.slug}`} className="block py-1.5 text-[15px] text-ink transition hover:text-primary">
+                  {s.navLabel}
+                </a>
+              ))}
+            </div>
+
+            <div className="py-3">
+              <div className="mb-1 text-[12px] font-semibold uppercase tracking-wider text-muted">Статьи</div>
+              {blogPosts.map((b) => (
+                <a key={b.slug} href={`/blog/${b.slug}`} className="block py-1.5 text-[15px] text-ink transition hover:text-primary">
+                  {b.title}
+                </a>
+              ))}
+            </div>
+
+            <button type="button" onClick={onOpenModal} className="btn btn-primary mt-3 w-full">
+              Оставить заявку
+            </button>
+          </nav>
+        </div>
+      )}
+    </>
   );
 }
