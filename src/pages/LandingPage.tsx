@@ -4,6 +4,7 @@ import { Helmet } from 'react-helmet-async';
 import Seo from '../components/Seo';
 import { contacts } from '../data/contacts';
 import { getLandingPage } from '../data/landingPages';
+import ServicesNav from '../components/ServicesNav';
 import { SITE_URL } from '../data/site';
 
 export default function LandingPage({ slug }: { slug: string }) {
@@ -148,7 +149,8 @@ export default function LandingPage({ slug }: { slug: string }) {
 
       <section className="pb-[30px]">
         <div className="container-site">
-          <div className="rounded-[15px] bg-cream p-[24px] text-center md:p-[38px]">
+          <ServicesNav />
+          <div className="mt-[24px] rounded-[15px] bg-cream p-[24px] text-center md:p-[38px]">
             <h2 className="mb-[10px] md:mb-[12px]">Нужен ремонт?</h2>
             <p className="mx-auto mb-[20px] max-w-[480px] text-[14px] text-body md:text-[15px]">
               Оставьте заявку — приедем на бесплатный замер и рассчитаем стоимость в течение 24 часов.

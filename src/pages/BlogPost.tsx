@@ -2,6 +2,7 @@ import { Link, useOutletContext } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import Seo from '../components/Seo';
 import { getBlogPost } from '../data/blogPosts';
+import ServicesNav from '../components/ServicesNav';
 import { SITE_URL } from '../data/site';
 
 export default function BlogPost({ slug }: { slug: string }) {
@@ -76,13 +77,8 @@ export default function BlogPost({ slug }: { slug: string }) {
             ))}
           </div>
 
-          <div className="mt-[34px] rounded-[15px] border border-line bg-white p-[20px] md:p-[24px]">
-            <h2 className="mb-[12px] text-[18px] md:text-[20px]">Наши услуги</h2>
-            <ul className="grid gap-2 sm:grid-cols-3">
-              <li><Link to="/remont-kvartir" className="flex items-center justify-between gap-2 rounded-[10px] bg-cream px-4 py-3 text-[14px] font-bold text-ink transition hover:text-primary">Ремонт квартир <span aria-hidden="true">→</span></Link></li>
-              <li><Link to="/remont-domov" className="flex items-center justify-between gap-2 rounded-[10px] bg-cream px-4 py-3 text-[14px] font-bold text-ink transition hover:text-primary">Ремонт домов <span aria-hidden="true">→</span></Link></li>
-              <li><Link to="/remont-ofisov" className="flex items-center justify-between gap-2 rounded-[10px] bg-cream px-4 py-3 text-[14px] font-bold text-ink transition hover:text-primary">Коммерческие помещения <span aria-hidden="true">→</span></Link></li>
-            </ul>
+          <div className="mt-[34px]">
+            <ServicesNav />
           </div>
 
           <div className="mt-[34px] rounded-[15px] bg-cream p-[24px] text-center md:p-[34px]">

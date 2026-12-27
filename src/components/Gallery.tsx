@@ -54,14 +54,14 @@ export default function Gallery() {
           ))}
         </div>
 
-        {projects.length > INITIAL_COUNT && !showAll && (
+        {projects.length > INITIAL_COUNT && (
           <div className="mt-6 text-center">
             <button
               type="button"
-              onClick={() => setShowAll(true)}
-              className="btn btn-primary"
+              onClick={() => setShowAll((v) => !v)}
+              className={showAll ? 'btn btn-light' : 'btn btn-primary'}
             >
-              Показать ещё {projects.length - INITIAL_COUNT} работ
+              {showAll ? 'Скрыть' : `Показать ещё ${projects.length - INITIAL_COUNT} работ`}
             </button>
           </div>
         )}
