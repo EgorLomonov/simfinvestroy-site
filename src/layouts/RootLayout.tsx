@@ -2,7 +2,7 @@ import { Suspense, useEffect, useRef, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
-import RequestModal from '../components/RequestModal';
+import LeadWizard from '../components/LeadWizard';
 import Preloader from '../components/Preloader';
 import MobileCallBar from '../components/MobileCallBar';
 import { metrikaHit, reachGoal } from '../lib/metrica';
@@ -71,7 +71,7 @@ export default function RootLayout() {
       </main>
       <Footer />
       <MobileCallBar />
-      <RequestModal open={modalOpen} onClose={() => setModalOpen(false)} />
+      <LeadWizard open={modalOpen} onClose={() => setModalOpen(false)} />
     </div>
   );
 }

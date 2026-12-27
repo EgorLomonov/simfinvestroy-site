@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useOutletContext } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import Seo from '../components/Seo';
 import { contacts } from '../data/contacts';
@@ -9,6 +9,7 @@ import { SITE_URL } from '../data/site';
 export default function LandingPage({ slug }: { slug: string }) {
   const page = getLandingPage(slug);
   const [open, setOpen] = useState<number | null>(0);
+  const { openModal } = useOutletContext<{ openModal: () => void }>();
 
   if (!page) return null;
 
@@ -76,7 +77,7 @@ export default function LandingPage({ slug }: { slug: string }) {
           </p>
           <div className="flex flex-wrap items-center gap-4">
             <span className="text-[22px] font-extrabold text-ink md:text-[28px]">{page.price}</span>
-            <a href="/#contact" className="btn btn-primary">Оставить заявку</a>
+            <button type="button" onClick={openModal} className="btn btn-primary">Оставить заявку</button>
             <a href={`tel:${contacts.phone1Href}`} className="btn btn-light">Позвонить</a>
           </div>
           <p className="mt-[14px] max-w-[560px] text-[13px] text-muted md:text-[14px]">{page.priceNote}</p>
@@ -137,7 +138,7 @@ export default function LandingPage({ slug }: { slug: string }) {
             <p className="mx-auto mb-[20px] max-w-[480px] text-[14px] text-body md:text-[15px]">
               Оставьте заявку — приедем на бесплатный замер и рассчитаем стоимость в течение 24 часов.
             </p>
-            <a href="/#contact" className="btn btn-primary">Оставить заявку</a>
+            <button type="button" onClick={openModal} className="btn btn-primary">Оставить заявку</button>
           </div>
         </div>
       </section>

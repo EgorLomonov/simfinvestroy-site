@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useOutletContext } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import Seo from '../components/Seo';
 import { getBlogPost } from '../data/blogPosts';
@@ -6,6 +6,7 @@ import { SITE_URL } from '../data/site';
 
 export default function BlogPost({ slug }: { slug: string }) {
   const post = getBlogPost(slug);
+  const { openModal } = useOutletContext<{ openModal: () => void }>();
 
   if (!post) return null;
 
@@ -88,7 +89,7 @@ export default function BlogPost({ slug }: { slug: string }) {
             <p className="mb-[18px] text-[15px] font-bold text-ink md:text-[17px]">
               Нужен ремонт в Симферополе?
             </p>
-            <a href="/#contact" className="btn btn-primary">Рассчитать стоимость</a>
+            <button type="button" onClick={openModal} className="btn btn-primary">Рассчитать стоимость</button>
           </div>
         </div>
       </article>

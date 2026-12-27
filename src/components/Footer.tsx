@@ -35,36 +35,6 @@ function MailIcon() {
   );
 }
 
-const landingLinks: Array<[string, string]> = [
-  ['/remont-odnokomnatnoj-kvartiry', 'Однокомнатная квартира'],
-  ['/remont-dvuhkomnatnoj-kvartiry', 'Двухкомнатная квартира'],
-  ['/remont-trehkomnatnoj-kvartiry', 'Трёхкомнатная квартира'],
-  ['/remont-v-novostrojke', 'Ремонт в новостройке'],
-  ['/remont-vtorichki', 'Вторичное жильё'],
-  ['/remont-v-hrushhevke', 'Ремонт в хрущёвке'],
-  ['/remont-vannoj', 'Ремонт ванной'],
-  ['/remont-kuhni', 'Ремонт кухни'],
-  ['/remont-sanuzla', 'Ремонт санузла'],
-  ['/remont-balkona', 'Ремонт балкона'],
-  ['/remont-spalni', 'Ремонт спальни'],
-  ['/remont-gostinoj', 'Ремонт гостиной'],
-  ['/remont-prihozhej', 'Ремонт прихожей'],
-  ['/remont-pod-klyuch-cena', 'Цена ремонта под ключ'],
-];
-
-const blogLinks: Array<[string, string]> = [
-  ['/blog/skolko-stoit-remont-kvartiry', 'Сколько стоит ремонт квартиры'],
-  ['/blog/kosmeticheskij-ili-kapitalnyj-remont', 'Косметический или капитальный'],
-  ['/blog/kak-vybrat-podryadchika', 'Как выбрать подрядчика'],
-  ['/blog/chto-vhodit-v-smetu', 'Что входит в смету'],
-  ['/blog/sroki-remonta-kvartiry', 'Сроки ремонта квартиры'],
-  ['/blog/remont-v-novostrojke-pod-klyuch', 'Ремонт в новостройке'],
-  ['/blog/remont-vtorichki-s-chego-nachat', 'Ремонт вторичного жилья'],
-  ['/blog/kak-podgotovit-kvartiru-k-remontu', 'Подготовка к ремонту'],
-  ['/blog/vybor-materialov-dlya-remonta', 'Выбор материалов'],
-  ['/blog/etapy-remonta-kvartiry-pod-klyuch', 'Этапы ремонта под ключ'],
-];
-
 export default function Footer() {
   const year = new Date().getFullYear();
 
@@ -142,33 +112,17 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-line py-4">
-        <div className="container-site grid gap-5 md:grid-cols-2">
-          <div>
-            <span className="text-[11px] font-bold uppercase tracking-wider text-muted">Виды ремонта</span>
-            <ul className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 text-[12px]">
-              {landingLinks.map(([href, label]) => (
-                <li key={href}><a href={href} className="text-muted transition hover:text-primary">{label}</a></li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <span className="text-[11px] font-bold uppercase tracking-wider text-muted">Статьи</span>
-            <ul className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 text-[12px]">
-              {blogLinks.map(([href, label]) => (
-                <li key={href}><a href={href} className="text-muted transition hover:text-primary">{label}</a></li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </div>
-
       <div className="border-t border-line py-3">
         <div className="container-site flex flex-col gap-1.5 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>© {year} СимфИнвестСтрой. Все права защищены.</p>
-          <a href="/privacy" className="transition hover:text-primary">
-            Политика конфиденциальности
-          </a>
+          <div className="flex flex-wrap items-center gap-3">
+            <a href="/blog/skolko-stoit-remont-kvartiry" className="transition hover:text-primary">
+              Статьи о ремонте
+            </a>
+            <a href="/privacy" className="transition hover:text-primary">
+              Политика конфиденциальности
+            </a>
+          </div>
         </div>
       </div>
     </footer>
