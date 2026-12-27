@@ -131,9 +131,9 @@ export default function ServicePage({ slug }: ServicePageProps) {
               <img
                 src={service.image}
                 alt={service.h1}
-                width={1200}
-                height={800}
-                className="h-auto w-full"
+                loading="lazy"
+                decoding="async"
+                className="h-[240px] w-full object-cover md:h-[340px]"
               />
             </div>
           </div>

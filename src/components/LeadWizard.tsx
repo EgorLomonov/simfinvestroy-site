@@ -147,15 +147,15 @@ export default function LeadWizard({ open, onClose }: LeadWizardProps) {
       onClick={onClose}
     >
       <div
-        className="max-h-[92vh] w-full max-w-[560px] overflow-y-auto rounded-t-[18px] bg-[#faf9f6] p-5 shadow-2xl sm:rounded-[18px] sm:p-7"
+        className="max-h-[100dvh] w-full max-w-[560px] overflow-y-auto rounded-t-[18px] bg-[#faf9f6] p-4 shadow-2xl sm:rounded-[18px] sm:p-6"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="mb-4 flex items-start justify-between gap-4">
+        <div className="mb-3 flex items-start justify-between gap-4">
           <div>
             <div className="text-xs font-semibold uppercase tracking-wider text-primary">
               {state.step === 1 ? 'Шаг 1 из 2' : 'Шаг 2 из 2'}
             </div>
-            <h2 className="mt-1 text-[20px] leading-tight md:text-[24px]">
+            <h2 className="mt-1 text-[18px] leading-tight md:text-[22px]">
               {success
                 ? 'Заявка отправлена'
                 : state.step === 1
@@ -185,7 +185,7 @@ export default function LeadWizard({ open, onClose }: LeadWizardProps) {
         ) : state.step === 1 ? (
           <div>
             {/* Тип объекта */}
-            <div className="mb-4">
+            <div className="mb-3">
               <span className="mb-2 block text-sm font-bold text-ink">Тип объекта</span>
               <div className="grid grid-cols-3 gap-2">
                 {calcObjectTypes.map((t) => (
@@ -193,7 +193,7 @@ export default function LeadWizard({ open, onClose }: LeadWizardProps) {
                     key={t}
                     type="button"
                     onClick={() => update({ objectType: t })}
-                    className={`rounded-[10px] border px-2 py-2.5 text-[12px] font-semibold transition md:text-[13px] ${
+                    className={`rounded-[10px] border px-2 py-2 text-[12px] font-semibold transition md:text-[13px] ${
                       state.objectType === t
                         ? 'border-primary bg-primary text-white'
                         : 'border-line bg-white text-ink hover:border-primary/50'
@@ -206,7 +206,7 @@ export default function LeadWizard({ open, onClose }: LeadWizardProps) {
             </div>
 
             {/* Площадь */}
-            <div className="mb-4">
+            <div className="mb-3">
               <div className="mb-2 flex items-center justify-between">
                 <span className="text-sm font-bold text-ink">Площадь, м²</span>
                 <span className="text-[15px] font-extrabold text-ink">{state.area}</span>
@@ -221,14 +221,10 @@ export default function LeadWizard({ open, onClose }: LeadWizardProps) {
                 className="w-full accent-primary"
                 aria-label="Площадь"
               />
-              <div className="mt-1 flex justify-between text-[11px] text-muted">
-                <span>20 м²</span>
-                <span>200 м²</span>
-              </div>
             </div>
 
             {/* Тип ремонта */}
-            <div className="mb-4">
+            <div className="mb-3">
               <span className="mb-2 block text-sm font-bold text-ink">Тип ремонта</span>
               <div className="grid grid-cols-2 gap-2">
                 {calcRates.map((r) => (
@@ -236,7 +232,7 @@ export default function LeadWizard({ open, onClose }: LeadWizardProps) {
                     key={r.id}
                     type="button"
                     onClick={() => update({ repairType: r.id })}
-                    className={`rounded-[10px] border px-3 py-2.5 text-left transition ${
+                    className={`rounded-[10px] border px-3 py-2 text-left transition ${
                       state.repairType === r.id
                         ? 'border-primary bg-primary/10'
                         : 'border-line bg-white hover:border-primary/50'
@@ -250,7 +246,7 @@ export default function LeadWizard({ open, onClose }: LeadWizardProps) {
             </div>
 
             {/* Материалы */}
-            <label className="mb-4 flex cursor-pointer items-center gap-2.5 text-sm text-ink">
+            <label className="mb-3 flex cursor-pointer items-center gap-2.5 text-sm text-ink">
               <input
                 type="checkbox"
                 className="h-4 w-4 accent-primary"
@@ -261,19 +257,9 @@ export default function LeadWizard({ open, onClose }: LeadWizardProps) {
             </label>
 
             {/* Итог */}
-            <div className="mb-5 rounded-[12px] bg-cream p-4">
-              <div className="flex items-center justify-between text-sm text-muted">
-                <span>Стоимость работ</span>
-                <span className="font-bold text-ink">{money(estimate.works)}</span>
-              </div>
-              {state.materials && (
-                <div className="mt-1 flex items-center justify-between text-sm text-muted">
-                  <span>Материалы</span>
-                  <span className="font-bold text-ink">{money(estimate.materials)}</span>
-                </div>
-              )}
-              <div className="mt-2 flex items-center justify-between border-t border-line pt-2">
-                <span className="text-sm font-bold text-ink">Итого</span>
+            <div className="mb-3 rounded-[12px] bg-cream p-3">
+              <div className="flex items-center justify-between">
+                <span className="text-sm font-bold text-ink">Итого{state.materials ? ' (с материалами)' : ' (только работы)'}</span>
                 <span className="text-[20px] font-extrabold text-ink">{money(estimate.total)}</span>
               </div>
             </div>

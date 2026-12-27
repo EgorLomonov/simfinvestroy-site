@@ -91,11 +91,9 @@ export default function LandingPage({ slug }: { slug: string }) {
               <img
                 src={page.image}
                 alt={page.h1}
-                width={1200}
-                height={800}
                 loading="lazy"
                 decoding="async"
-                className="h-auto w-full object-cover"
+                className="h-[240px] w-full object-cover md:h-[320px]"
               />
             </div>
           </div>
