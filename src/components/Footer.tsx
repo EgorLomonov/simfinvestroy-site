@@ -44,6 +44,12 @@ const landingLinks: Array<[string, string]> = [
   ['/remont-v-hrushhevke', 'Ремонт в хрущёвке'],
   ['/remont-vannoj', 'Ремонт ванной'],
   ['/remont-kuhni', 'Ремонт кухни'],
+  ['/remont-sanuzla', 'Ремонт санузла'],
+  ['/remont-balkona', 'Ремонт балкона'],
+  ['/remont-spalni', 'Ремонт спальни'],
+  ['/remont-gostinoj', 'Ремонт гостиной'],
+  ['/remont-prihozhej', 'Ремонт прихожей'],
+  ['/remont-pod-klyuch-cena', 'Цена ремонта под ключ'],
 ];
 
 const blogLinks: Array<[string, string]> = [
