@@ -95,7 +95,6 @@ export default function Footer({ onOpenModal }: { onOpenModal: () => void }) {
             <li><a href="/#projects" className="text-ink transition hover:text-primary">Наши работы</a></li>
             <li><a href="/#advantages" className="text-ink transition hover:text-primary">Преимущества</a></li>
             <li><a href="/#process" className="text-ink transition hover:text-primary">Как мы работаем</a></li>
-            <li><a href="/#calculator" className="text-ink transition hover:text-primary">Калькулятор</a></li>
             <li><button type="button" onClick={onOpenModal} className="text-ink transition hover:text-primary">Оставить заявку</button></li>
             <li><a href="/privacy" className="text-ink transition hover:text-primary">Политика конфиденциальности</a></li>
           </ul>

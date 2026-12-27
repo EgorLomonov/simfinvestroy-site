@@ -1,4 +1,7 @@
+import { useOutletContext } from 'react-router-dom';
+
 export default function Hero() {
+  const { openModal } = useOutletContext<{ openModal: () => void }>();
   return (
     <section className="relative overflow-hidden bg-[#eeeae2]">
       <div className="absolute inset-0 md:left-[39%]">
@@ -27,9 +30,9 @@ export default function Hero() {
           </p>
 
           <div className="flex flex-wrap gap-2 md:gap-[14px]">
-            <a href="#calculator" className="btn btn-primary h-[45px] px-[13px] text-[11px] md:h-[47px] md:px-[25px] md:text-[14px]">
+            <button type="button" onClick={openModal} className="btn btn-primary h-[45px] px-[13px] text-[11px] md:h-[47px] md:px-[25px] md:text-[14px]">
               Рассчитать стоимость →
-            </a>
+            </button>
             <a href="#projects" className="btn btn-light h-[45px] px-[13px] text-[11px] md:h-[47px] md:px-[25px] md:text-[14px]">
               Смотреть примеры работ
             </a>

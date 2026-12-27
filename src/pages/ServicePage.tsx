@@ -2,7 +2,6 @@ import { Helmet } from 'react-helmet-async';
 import { Link, useOutletContext } from 'react-router-dom';
 import Seo from '../components/Seo';
 import HowWeWork from '../components/HowWeWork';
-import Calculator from '../components/Calculator';
 import { contacts } from '../data/contacts';
 import { getService, services } from '../data/services';
 import { serviceDetails } from '../data/serviceDetails';
@@ -138,8 +137,6 @@ export default function ServicePage({ slug }: ServicePageProps) {
           </div>
         </div>
       </section>
-
-      <Calculator />
 
       {details && (
         <section className="py-16">
