@@ -366,7 +366,7 @@ export default function LeadWizard({ open, onClose }: LeadWizardProps) {
                 <button
                   type="button"
                   onClick={() => update({ step: 1 })}
-                  className="btn btn-light"
+                  className="btn btn-light h-11"
                 >
                   Назад
                 </button>
@@ -374,7 +374,7 @@ export default function LeadWizard({ open, onClose }: LeadWizardProps) {
                   type="button"
                   onClick={submit}
                   disabled={submitting}
-                  className="btn btn-primary flex-1"
+                  className="btn btn-primary h-11 flex-1"
                 >
                   {submitting ? 'Отправка…' : 'Получить расчёт'}
                 </button>
