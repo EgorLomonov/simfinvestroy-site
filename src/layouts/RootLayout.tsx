@@ -21,6 +21,23 @@ export default function RootLayout() {
   }, [location.pathname]);
 
   useEffect(() => {
+    if (!location.hash) return;
+    const id = location.hash.replace('#', '');
+    let attempts = 0;
+    const tryScroll = () => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else if (attempts < 25) {
+        attempts += 1;
+        setTimeout(tryScroll, 120);
+      }
+    };
+    const timer = setTimeout(tryScroll, 120);
+    return () => clearTimeout(timer);
+  }, [location.pathname, location.hash]);
+
+  useEffect(() => {
     const onClick = (event: MouseEvent) => {
       const target = event.target as Element | null;
       const link = target?.closest?.('a');

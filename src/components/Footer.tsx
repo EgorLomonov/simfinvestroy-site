@@ -35,131 +35,130 @@ function MailIcon() {
   );
 }
 
+const landingLinks: Array<[string, string]> = [
+  ['/remont-odnokomnatnoj-kvartiry', 'Однокомнатная квартира'],
+  ['/remont-dvuhkomnatnoj-kvartiry', 'Двухкомнатная квартира'],
+  ['/remont-trehkomnatnoj-kvartiry', 'Трёхкомнатная квартира'],
+  ['/remont-v-novostrojke', 'Ремонт в новостройке'],
+  ['/remont-vtorichki', 'Вторичное жильё'],
+  ['/remont-v-hrushhevke', 'Ремонт в хрущёвке'],
+  ['/remont-vannoj', 'Ремонт ванной'],
+  ['/remont-kuhni', 'Ремонт кухни'],
+];
+
+const blogLinks: Array<[string, string]> = [
+  ['/blog/skolko-stoit-remont-kvartiry', 'Сколько стоит ремонт квартиры'],
+  ['/blog/kosmeticheskij-ili-kapitalnyj-remont', 'Косметический или капитальный'],
+  ['/blog/kak-vybrat-podryadchika', 'Как выбрать подрядчика'],
+  ['/blog/chto-vhodit-v-smetu', 'Что входит в смету'],
+  ['/blog/sroki-remonta-kvartiry', 'Сроки ремонта квартиры'],
+  ['/blog/remont-v-novostrojke-pod-klyuch', 'Ремонт в новостройке'],
+  ['/blog/remont-vtorichki-s-chego-nachat', 'Ремонт вторичного жилья'],
+  ['/blog/kak-podgotovit-kvartiru-k-remontu', 'Подготовка к ремонту'],
+  ['/blog/vybor-materialov-dlya-remonta', 'Выбор материалов'],
+  ['/blog/etapy-remonta-kvartiry-pod-klyuch', 'Этапы ремонта под ключ'],
+];
+
 export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
     <footer className="border-t border-line bg-surface-soft pb-20 text-muted md:pb-0">
-      <div className="container-site border-b border-line py-6">
+      <div className="container-site border-b border-line py-4">
         <div className="flex items-center gap-3">
           <img
             src="/images/logo-dark-310x44.png"
             alt="СимфИнвестСтрой"
-            className="h-9 w-auto"
+            className="h-8 w-auto"
           />
           <div>
             <div className="font-extrabold text-ink">СимфИнвестСтрой</div>
-            <div className="text-xs text-muted">
-              Ремонт квартир, домов и коммерческих помещений в Симферополе и
-              Крыму
-            </div>
+            <div className="text-xs text-muted">Ремонт под ключ в Симферополе и Крыму</div>
           </div>
         </div>
       </div>
 
-      <div className="container-site grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-3">
+      <div className="container-site grid gap-8 py-8 md:grid-cols-3">
         <div>
-          <h2 className="mb-4 text-base font-bold text-ink">Связь с нами</h2>
-          <ul className="space-y-3 text-sm font-bold">
-            <li className="flex items-start gap-3">
+          <h2 className="mb-3 text-sm font-bold text-ink">Связь с нами</h2>
+          <ul className="space-y-2 text-[13px] font-bold">
+            <li className="flex items-start gap-2.5">
               <MapPinIcon />
               <span className="text-ink">{contacts.address}</span>
             </li>
-            <li className="flex items-start gap-3">
+            <li className="flex items-start gap-2.5">
               <PhoneIcon />
               <a href={`tel:${contacts.phone1Href}`} className="text-ink transition hover:text-primary">
                 {contacts.phone1}
               </a>
             </li>
-            <li className="flex items-start gap-3">
+            <li className="flex items-start gap-2.5">
               <PhoneIcon />
               <a href={`tel:${contacts.phone2Href}`} className="text-ink transition hover:text-primary">
                 {contacts.phone2}
               </a>
             </li>
-            <li className="flex items-start gap-3">
+            <li className="flex items-start gap-2.5">
               <ClockIcon />
               <span className="text-ink">{contacts.hours}</span>
             </li>
           </ul>
           <a
             href={`mailto:${contacts.email}`}
-            className="mt-4 inline-flex items-center gap-2 text-base font-bold text-ink transition hover:text-primary"
+            className="mt-3 inline-flex items-center gap-2 text-[13px] font-bold text-ink transition hover:text-primary"
           >
             <MailIcon />
             {contacts.email}
           </a>
-          {(contacts.whatsapp || contacts.telegram) && (
-            <div className="mt-4 flex flex-wrap gap-2">
-              {contacts.whatsapp && (
-                <a href={contacts.whatsapp} target="_blank" rel="noopener noreferrer" className="rounded-full border border-line px-4 py-1.5 text-sm font-bold text-ink transition hover:border-primary hover:text-primary">
-                  WhatsApp
-                </a>
-              )}
-              {contacts.telegram && (
-                <a href={contacts.telegram} target="_blank" rel="noopener noreferrer" className="rounded-full border border-line px-4 py-1.5 text-sm font-bold text-ink transition hover:border-primary hover:text-primary">
-                  Telegram
-                </a>
-              )}
-            </div>
-          )}
         </div>
 
         <div>
-          <h2 className="mb-4 text-base font-bold text-ink">Разделы</h2>
-          <ul className="space-y-2 text-sm font-bold">
+          <h2 className="mb-3 text-sm font-bold text-ink">Разделы</h2>
+          <ul className="space-y-1.5 text-[13px] font-bold">
             <li><a href="/#services" className="text-ink transition hover:text-primary">Услуги</a></li>
             <li><a href="/#projects" className="text-ink transition hover:text-primary">Наши работы</a></li>
             <li><a href="/#advantages" className="text-ink transition hover:text-primary">Преимущества</a></li>
             <li><a href="/#process" className="text-ink transition hover:text-primary">Как мы работаем</a></li>
             <li><a href="/#calculator" className="text-ink transition hover:text-primary">Калькулятор</a></li>
+            <li><a href="/#contact" className="text-ink transition hover:text-primary">Оставить заявку</a></li>
             <li><a href="/privacy" className="text-ink transition hover:text-primary">Политика конфиденциальности</a></li>
           </ul>
         </div>
 
         <div>
-          <h2 className="mb-4 text-base font-bold text-ink">Виды ремонта</h2>
-          <ul className="space-y-2 text-sm font-bold">
-            <li><a href="/remont-odnokomnatnoj-kvartiry" className="text-ink transition hover:text-primary">Ремонт однокомнатной квартиры</a></li>
-            <li><a href="/remont-dvuhkomnatnoj-kvartiry" className="text-ink transition hover:text-primary">Ремонт двухкомнатной квартиры</a></li>
-            <li><a href="/remont-trehkomnatnoj-kvartiry" className="text-ink transition hover:text-primary">Ремонт трёхкомнатной квартиры</a></li>
-            <li><a href="/remont-v-novostrojke" className="text-ink transition hover:text-primary">Ремонт в новостройке</a></li>
-            <li><a href="/remont-vtorichki" className="text-ink transition hover:text-primary">Ремонт вторичного жилья</a></li>
-            <li><a href="/remont-v-hrushhevke" className="text-ink transition hover:text-primary">Ремонт в хрущёвке</a></li>
-            <li><a href="/remont-vannoj" className="text-ink transition hover:text-primary">Ремонт ванной</a></li>
-            <li><a href="/remont-kuhni" className="text-ink transition hover:text-primary">Ремонт кухни</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h2 className="mb-4 text-base font-bold text-ink">О компании</h2>
-          <p className="text-sm leading-relaxed text-muted">
+          <h2 className="mb-3 text-sm font-bold text-ink">О компании</h2>
+          <p className="text-[13px] leading-relaxed text-muted">
             Ремонт квартир, частных домов и коммерческих помещений под ключ в
             Симферополе и Республике Крым.
           </p>
-          <p className="mt-6 text-sm font-bold text-ink">{contacts.owner}</p>
+          <p className="mt-3 text-[13px] font-bold text-ink">{contacts.owner}</p>
           <p className="text-xs text-muted">ИНН {contacts.inn}</p>
-        </div>
-
-        <div>
-          <h2 className="mb-4 text-base font-bold text-ink">Статьи</h2>
-          <ul className="space-y-2 text-sm font-bold">
-            <li><a href="/blog/skolko-stoit-remont-kvartiry" className="text-ink transition hover:text-primary">Сколько стоит ремонт квартиры</a></li>
-            <li><a href="/blog/kosmeticheskij-ili-kapitalnyj-remont" className="text-ink transition hover:text-primary">Косметический или капитальный ремонт</a></li>
-            <li><a href="/blog/kak-vybrat-podryadchika" className="text-ink transition hover:text-primary">Как выбрать подрядчика</a></li>
-            <li><a href="/blog/chto-vhodit-v-smetu" className="text-ink transition hover:text-primary">Что входит в смету</a></li>
-            <li><a href="/blog/sroki-remonta-kvartiry" className="text-ink transition hover:text-primary">Сроки ремонта квартиры</a></li>
-            <li><a href="/blog/remont-v-novostrojke-pod-klyuch" className="text-ink transition hover:text-primary">Ремонт в новостройке</a></li>
-            <li><a href="/blog/remont-vtorichki-s-chego-nachat" className="text-ink transition hover:text-primary">Ремонт вторичного жилья</a></li>
-            <li><a href="/blog/kak-podgotovit-kvartiru-k-remontu" className="text-ink transition hover:text-primary">Подготовка к ремонту</a></li>
-            <li><a href="/blog/vybor-materialov-dlya-remonta" className="text-ink transition hover:text-primary">Выбор материалов</a></li>
-            <li><a href="/blog/etapy-remonta-kvartiry-pod-klyuch" className="text-ink transition hover:text-primary">Этапы ремонта под ключ</a></li>
-          </ul>
         </div>
       </div>
 
       <div className="border-t border-line py-4">
-        <div className="container-site flex flex-col gap-2 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+        <div className="container-site grid gap-5 md:grid-cols-2">
+          <div>
+            <span className="text-[11px] font-bold uppercase tracking-wider text-muted">Виды ремонта</span>
+            <ul className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 text-[12px]">
+              {landingLinks.map(([href, label]) => (
+                <li key={href}><a href={href} className="text-muted transition hover:text-primary">{label}</a></li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <span className="text-[11px] font-bold uppercase tracking-wider text-muted">Статьи</span>
+            <ul className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 text-[12px]">
+              {blogLinks.map(([href, label]) => (
+                <li key={href}><a href={href} className="text-muted transition hover:text-primary">{label}</a></li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div className="border-t border-line py-3">
+        <div className="container-site flex flex-col gap-1.5 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>© {year} СимфИнвестСтрой. Все права защищены.</p>
           <a href="/privacy" className="transition hover:text-primary">
             Политика конфиденциальности
