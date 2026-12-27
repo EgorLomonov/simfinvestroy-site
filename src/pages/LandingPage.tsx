@@ -71,16 +71,31 @@ export default function LandingPage({ slug }: { slug: string }) {
             <span aria-hidden="true">/</span>
             <span className="text-ink">{page.shortName}</span>
           </nav>
-          <h1 className="mb-[16px] max-w-[820px] md:mb-[20px]">{page.h1}</h1>
-          <p className="mb-[24px] max-w-[640px] text-[16px] leading-[1.6] text-body md:mb-[28px] md:text-[17px]">
-            {page.lead}
-          </p>
-          <div className="flex flex-wrap items-center gap-4">
-            <span className="text-[22px] font-extrabold text-ink md:text-[28px]">{page.price}</span>
-            <button type="button" onClick={openModal} className="btn btn-primary">Оставить заявку</button>
-            <a href={`tel:${contacts.phone1Href}`} className="btn btn-light">Позвонить</a>
+          <div className="grid items-center gap-[28px] md:grid-cols-2 md:gap-[40px]">
+            <div>
+              <h1 className="mb-[16px] md:mb-[20px]">{page.h1}</h1>
+              <p className="mb-[24px] text-[16px] leading-[1.6] text-body md:mb-[28px] md:text-[17px]">
+                {page.lead}
+              </p>
+              <div className="flex flex-wrap items-center gap-4">
+                <span className="text-[22px] font-extrabold text-ink md:text-[28px]">{page.price}</span>
+                <button type="button" onClick={openModal} className="btn btn-primary">Оставить заявку</button>
+                <a href={`tel:${contacts.phone1Href}`} className="btn btn-light">Позвонить</a>
+              </div>
+              <p className="mt-[14px] text-[13px] text-muted md:text-[14px]">{page.priceNote}</p>
+            </div>
+            <div className="overflow-hidden rounded-[15px] shadow-soft">
+              <img
+                src={page.image}
+                alt={page.h1}
+                width={1200}
+                height={800}
+                loading="lazy"
+                decoding="async"
+                className="h-auto w-full object-cover"
+              />
+            </div>
           </div>
-          <p className="mt-[14px] max-w-[560px] text-[13px] text-muted md:text-[14px]">{page.priceNote}</p>
         </div>
       </section>
 
