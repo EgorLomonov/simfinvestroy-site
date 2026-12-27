@@ -8,6 +8,8 @@ import Gallery from '../components/Gallery';
 import Calculator from '../components/Calculator';
 import LeadForm from '../components/LeadForm';
 import Reveal from '../components/Reveal';
+import Stats from '../components/Stats';
+import Reviews from '../components/Reviews';
 import Seo from '../components/Seo';
 import { SITE_URL } from '../data/site';
 
@@ -37,10 +39,12 @@ export default function HomePage() {
       />
       <Hero />
       <TrustBar />
+      <Stats />
       <Reveal><ServicesLinks /></Reveal>
       <Reveal><WhyUs /></Reveal>
       <Reveal><HowWeWork /></Reveal>
       <Reveal><Gallery /></Reveal>
+      <Reveal><Reviews /></Reveal>
       <Reveal><Calculator onGetEstimate={handleEstimate} /></Reveal>
       <Reveal><LeadForm prefill={prefill} /></Reveal>
     </>

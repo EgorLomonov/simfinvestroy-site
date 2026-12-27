@@ -66,6 +66,17 @@ export default function Header({ onOpenModal }: { onOpenModal: () => void }) {
               <TelegramGlyph />
             </a>
           )}
+          {contacts.max && (
+            <a
+              href={contacts.max}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="MAX"
+              className="flex h-[29px] w-[29px] items-center justify-center rounded-full bg-[#7b3ff2] text-[10px] font-extrabold text-white md:h-[36px] md:w-[36px] md:text-[12px]"
+            >
+              M
+            </a>
+          )}
 
           <button type="button" onClick={onOpenModal} className="btn btn-primary hidden h-11 min-w-[172px] sm:inline-flex">
             Оставить заявку

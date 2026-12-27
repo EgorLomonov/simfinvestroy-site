@@ -44,4 +44,5 @@ export interface Contacts {
   hours: string;
   whatsapp: string;
   telegram: string;
+  max: string;
 }

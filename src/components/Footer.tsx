@@ -86,6 +86,17 @@ export default function Footer({ onOpenModal }: { onOpenModal: () => void }) {
             <MailIcon />
             {contacts.email}
           </a>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {contacts.whatsapp && (
+              <a href={contacts.whatsapp} target="_blank" rel="noopener noreferrer" className="rounded-full border border-line px-3 py-1 text-[12px] font-bold text-ink transition hover:border-primary hover:text-primary">WhatsApp</a>
+            )}
+            {contacts.telegram && (
+              <a href={contacts.telegram} target="_blank" rel="noopener noreferrer" className="rounded-full border border-line px-3 py-1 text-[12px] font-bold text-ink transition hover:border-primary hover:text-primary">Telegram</a>
+            )}
+            {contacts.max && (
+              <a href={contacts.max} target="_blank" rel="noopener noreferrer" className="rounded-full border border-line px-3 py-1 text-[12px] font-bold text-ink transition hover:border-primary hover:text-primary">MAX</a>
+            )}
+          </div>
         </div>
 
         <div>
