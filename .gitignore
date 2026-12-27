@@ -30,3 +30,6 @@ worker/node_modules
 node_modules
 config.php
 *.tsbuildinfo
+deploy.local.json
+deploy.bat
+deploy.log
