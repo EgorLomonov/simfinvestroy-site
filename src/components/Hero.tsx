@@ -15,7 +15,7 @@ export default function Hero() {
       <div className="absolute inset-0 bg-gradient-to-r from-[#f7f4ed] via-[#f7f4ed]/82 to-transparent" />
 
       <div className="container-site relative flex min-h-[390px] items-center md:min-h-[346px]">
-        <div className="w-full py-8 md:w-[49%]">
+        <div className="w-full py-8 md:-ml-6 md:w-[49%]">
           <div className="mb-4 flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.07em] text-ink md:text-[12px]">
             <span className="h-px w-[25px] bg-ink" aria-hidden="true" />
             Ремонт под ключ
