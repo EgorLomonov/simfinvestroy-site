@@ -1,7 +1,7 @@
 import { Link, useOutletContext } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import Seo from '../components/Seo';
-import { getBlogPost } from '../data/blogPosts';
+import { getBlogPost, blogAuthor } from '../data/blogPosts';
 import ServicesNav from '../components/ServicesNav';
 import { SITE_URL } from '../data/site';
 
@@ -19,7 +19,7 @@ export default function BlogPost({ slug }: { slug: string }) {
         headline: post.title,
         description: post.description,
         datePublished: post.date,
-        author: { '@type': 'Organization', name: 'СимфИнвестСтрой' },
+        author: { '@type': 'Person', name: blogAuthor.name },
         publisher: {
           '@type': 'Organization',
           name: 'СимфИнвестСтрой',
@@ -75,6 +75,16 @@ export default function BlogPost({ slug }: { slug: string }) {
                 ))}
               </section>
             ))}
+          </div>
+
+          <div className="mt-[34px] flex items-center gap-4 rounded-[15px] bg-cream p-5">
+            <div className="flex h-12 w-12 flex-none items-center justify-center rounded-full bg-primary text-[18px] font-extrabold text-white">
+              {blogAuthor.name.charAt(0)}
+            </div>
+            <div>
+              <div className="text-[14px] font-bold text-ink">{blogAuthor.name}</div>
+              <div className="text-[13px] leading-snug text-muted">{blogAuthor.role}</div>
+            </div>
           </div>
 
           <div className="mt-[34px]">

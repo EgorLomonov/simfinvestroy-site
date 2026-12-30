@@ -43,9 +43,14 @@ export default function Gallery() {
                 />
               </button>
               <div className="flex items-center justify-between gap-2 px-3 py-2.5">
-                <strong className="text-[12px] leading-[1.25] text-ink">
-                  {p.title}
-                </strong>
+                <div className="min-w-0">
+                  <strong className="block text-[12px] leading-[1.25] text-ink">
+                    {p.title}
+                  </strong>
+                  <span className="mt-0.5 block text-[11px] leading-[1.2] text-muted">
+                    {p.area} · {p.district}
+                  </span>
+                </div>
                 <span className="text-[20px] text-ink" aria-hidden="true">
                   →
                 </span>
@@ -93,12 +98,22 @@ export default function Gallery() {
           >
             ‹
           </button>
-          <img
-            src={lightboxProject.image}
-            alt={lightboxProject.title}
-            className="max-h-[85vh] max-w-full rounded-xl"
-            onClick={(e) => e.stopPropagation()}
-          />
+          <div className="flex max-w-full flex-col items-center" onClick={(e) => e.stopPropagation()}>
+            <img
+              src={lightboxProject.image}
+              alt={lightboxProject.title}
+              className="max-h-[72vh] max-w-full rounded-xl"
+            />
+            <div className="mt-3 w-full max-w-[560px] rounded-xl bg-white/10 p-4 text-white backdrop-blur">
+              <div className="text-[16px] font-bold">{lightboxProject.title}</div>
+              <div className="mt-2 grid grid-cols-2 gap-2 text-[13px] text-white/85 sm:grid-cols-4">
+                <div><span className="text-white/60">Район:</span> {lightboxProject.district}</div>
+                <div><span className="text-white/60">Площадь:</span> {lightboxProject.area}</div>
+                <div><span className="text-white/60">Срок:</span> {lightboxProject.duration}</div>
+                <div><span className="text-white/60">Бюджет:</span> {lightboxProject.budget}</div>
+              </div>
+            </div>
+          </div>
           <button
             type="button"
             aria-label="Следующее"

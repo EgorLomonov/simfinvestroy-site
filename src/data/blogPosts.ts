@@ -13,6 +13,11 @@ export interface BlogPost {
   sections: BlogSection[];
 }
 
+export const blogAuthor = {
+  name: 'Эюпов Алим',
+  role: 'Основатель СимфИнвестСтрой, 12 лет в ремонте квартир и домов в Симферополе и Крыму',
+};
+
 export const blogPosts: BlogPost[] = [
   {
     slug: 'skolko-stoit-remont-kvartiry',
