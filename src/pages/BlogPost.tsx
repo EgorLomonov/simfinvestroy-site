@@ -2,6 +2,7 @@ import { Link, useOutletContext } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import Seo from '../components/Seo';
 import { getBlogPost, blogAuthor } from '../data/blogPosts';
+import { howToBySlug } from '../data/howTo';
 import ServicesNav from '../components/ServicesNav';
 import { SITE_URL } from '../data/site';
 
@@ -10,6 +11,8 @@ export default function BlogPost({ slug }: { slug: string }) {
   const { openModal } = useOutletContext<{ openModal: () => void }>();
 
   if (!post) return null;
+
+  const howTo = howToBySlug[post.slug];
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -35,6 +38,20 @@ export default function BlogPost({ slug }: { slug: string }) {
           { '@type': 'ListItem', position: 3, name: post.title, item: `${SITE_URL}/blog/${post.slug}` },
         ],
       },
+      ...(howTo
+        ? [
+            {
+              '@type': 'HowTo',
+              name: howTo.name,
+              step: howTo.steps.map((s, i) => ({
+                '@type': 'HowToStep',
+                position: i + 1,
+                name: s.name,
+                text: s.text,
+              })),
+            },
+          ]
+        : []),
     ],
   };
 

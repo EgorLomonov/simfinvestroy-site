@@ -1,3 +1,4 @@
+import { Helmet } from 'react-helmet-async';
 import Hero from '../components/Hero';
 import TrustBar from '../components/TrustBar';
 import ServicesLinks from '../components/ServicesLinks';
@@ -11,9 +12,24 @@ import Reviews from '../components/Reviews';
 import Seo from '../components/Seo';
 import { SITE_URL } from '../data/site';
 
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'СимфИнвестСтрой',
+  url: `${SITE_URL}/`,
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: `${SITE_URL}/?q={search_term_string}`,
+    'query-input': 'required name=search_term_string',
+  },
+};
+
 export default function HomePage() {
   return (
     <>
+      <Helmet>
+        <script type="application/ld+json">{JSON.stringify(websiteSchema)}</script>
+      </Helmet>
       <Seo
         title="Ремонт квартир, домов и коммерческих помещений в Симферополе — СимфИнвестСтрой"
         description="Ремонт квартир под ключ, ремонт частных домов и коммерческих помещений в Симферополе и Крыму. Рассчитайте предварительную стоимость ремонта и оставьте заявку."
