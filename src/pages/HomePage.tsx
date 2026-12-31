@@ -1,7 +1,7 @@
 import { Helmet } from 'react-helmet-async';
 import Hero from '../components/Hero';
 import TrustBar from '../components/TrustBar';
-import ServicesLinks from '../components/ServicesLinks';
+import ServicesGrid from '../components/ServicesGrid';
 import WhyUs from '../components/WhyUs';
 import HowWeWork from '../components/HowWeWork';
 import Gallery from '../components/Gallery';
@@ -38,7 +38,7 @@ export default function HomePage() {
       <Hero />
       <TrustBar />
       <Stats />
-      <Reveal><ServicesLinks /></Reveal>
+      <Reveal><ServicesGrid /></Reveal>
       <Reveal><WhyUs /></Reveal>
       <Reveal><HowWeWork /></Reveal>
       <Reveal><Gallery /></Reveal>

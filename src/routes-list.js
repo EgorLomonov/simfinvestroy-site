@@ -43,6 +43,5 @@ export default [
   '/o-kompanii',
   '/kontakty',
   '/ceny',
-  '/uslugi',
   '/stati',
 ]

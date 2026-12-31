@@ -70,7 +70,7 @@ export default function LandingPage({ slug }: { slug: string }) {
           <nav className="mb-[22px] flex items-center gap-2 text-[12px] text-muted md:text-[13px]" aria-label="Хлебные крошки">
             <Link to="/" className="transition hover:text-primary">Главная</Link>
             <span aria-hidden="true">/</span>
-            <Link to="/uslugi" className="transition hover:text-primary">Услуги</Link>
+            <span>Услуги</span>
             <span aria-hidden="true">/</span>
             <span className="text-ink">{page.shortName}</span>
           </nav>

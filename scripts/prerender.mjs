@@ -54,7 +54,6 @@ const routes = [
   '/o-kompanii',
   '/kontakty',
   '/ceny',
-  '/uslugi',
   '/stati',
 ];
 

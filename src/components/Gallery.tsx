@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { projects } from '../data/projects';
 
-const INITIAL_COUNT = 6;
+const INITIAL_COUNT = 9;
 
 export default function Gallery() {
   const [showAll, setShowAll] = useState(false);

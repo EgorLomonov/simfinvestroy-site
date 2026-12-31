@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { contacts } from '../data/contacts';
-import { services } from '../data/services';
 import { blogPosts } from '../data/blogPosts';
 
 function WhatsAppGlyph() {
@@ -51,7 +50,7 @@ export default function Header({ onOpenModal }: { onOpenModal: () => void }) {
           </a>
 
           <nav className="hidden flex-1 items-center justify-center gap-5 lg:flex">
-            <a href="/uslugi" className="text-[13px] font-semibold text-ink transition hover:text-primary">Услуги</a>
+            <a href="/#services" className="text-[13px] font-semibold text-ink transition hover:text-primary">Услуги</a>
             <a href="/ceny" className="text-[13px] font-semibold text-ink transition hover:text-primary">Цены</a>
             <a href="/#projects" className="text-[13px] font-semibold text-ink transition hover:text-primary">Работы</a>
             <a href="/stati" className="text-[13px] font-semibold text-ink transition hover:text-primary">Статьи</a>
@@ -122,21 +121,11 @@ export default function Header({ onOpenModal }: { onOpenModal: () => void }) {
 
           <nav className="px-4 py-4" onClick={() => setMenuOpen(false)}>
             <div className="space-y-1 border-b border-line pb-3">
-              <a href="/uslugi" className="block py-2 text-[16px] font-bold text-ink">Услуги</a>
               <a href="/ceny" className="block py-2 text-[16px] font-bold text-ink">Цены</a>
               <a href="/#projects" className="block py-2 text-[16px] font-bold text-ink">Работы</a>
               <a href="/stati" className="block py-2 text-[16px] font-bold text-ink">Статьи</a>
               <a href="/o-kompanii" className="block py-2 text-[16px] font-bold text-ink">О компании</a>
               <a href="/kontakty" className="block py-2 text-[16px] font-bold text-ink">Контакты</a>
-            </div>
-
-            <div className="py-3">
-              <div className="mb-1 text-[12px] font-semibold uppercase tracking-wider text-muted">Услуги</div>
-              {services.map((s) => (
-                <a key={s.slug} href={`/${s.slug}`} className="block py-1.5 text-[15px] text-ink transition hover:text-primary">
-                  {s.navLabel}
-                </a>
-              ))}
             </div>
 
             <div className="py-3">

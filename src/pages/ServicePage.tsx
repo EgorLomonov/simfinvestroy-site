@@ -97,7 +97,7 @@ export default function ServicePage({ slug }: ServicePageProps) {
               Главная
             </Link>
             <span>/</span>
-            <Link to="/uslugi" className="transition hover:text-primary">Услуги</Link>
+            <span>Услуги</span>
             <span>/</span>
             <span className="text-dark">{service.navLabel}</span>
           </nav>
