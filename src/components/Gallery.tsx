@@ -22,7 +22,7 @@ export default function Gallery() {
       <div className="container-site">
         <h2 className="mb-[13px] md:mb-[15px]">Примеры наших работ</h2>
 
-        <div className="grid gap-[12px] sm:grid-cols-2 md:grid-cols-3 md:gap-[15px]">
+        <div className="grid grid-cols-2 gap-[12px] md:grid-cols-3 md:gap-[15px]">
           {visible.map((p) => (
             <article
               key={p.id}
@@ -31,7 +31,7 @@ export default function Gallery() {
               <button
                 type="button"
                 onClick={() => setLightboxId(p.id)}
-                className="group relative block h-[200px] w-full overflow-hidden md:h-[240px]"
+                className="group relative block h-[120px] w-full overflow-hidden md:h-[240px]"
                 aria-label={`Открыть фото: ${p.title}`}
               >
                 <img
@@ -47,11 +47,11 @@ export default function Gallery() {
                   <strong className="block text-[12px] leading-[1.25] text-ink">
                     {p.title}
                   </strong>
-                  <span className="mt-0.5 block text-[11px] leading-[1.2] text-muted">
+                  <span className="mt-0.5 hidden text-[11px] leading-[1.2] text-muted sm:block">
                     {p.area} · {p.district}
                   </span>
                 </div>
-                <span className="text-[20px] text-ink" aria-hidden="true">
+                <span className="text-[16px] text-ink md:text-[20px]" aria-hidden="true">
                   →
                 </span>
               </div>
