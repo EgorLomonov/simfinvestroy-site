@@ -50,7 +50,7 @@ export default function Header({ onOpenModal }: { onOpenModal: () => void }) {
             </span>
           </a>
 
-          <nav className="hidden flex-1 items-center justify-center gap-7 lg:flex">
+          <nav className="hidden flex-1 items-center justify-center gap-5 lg:flex">
             <a href="/uslugi" className="text-[13px] font-semibold text-ink transition hover:text-primary">Услуги</a>
             <a href="/ceny" className="text-[13px] font-semibold text-ink transition hover:text-primary">Цены</a>
             <a href="/#projects" className="text-[13px] font-semibold text-ink transition hover:text-primary">Работы</a>
@@ -62,7 +62,7 @@ export default function Header({ onOpenModal }: { onOpenModal: () => void }) {
           <div className="flex items-center gap-2.5 md:gap-6">
             <a
               href={`tel:${contacts.phone1Href}`}
-              className="shrink-0 whitespace-nowrap text-[13px] font-extrabold text-ink transition hover:text-primary sm:text-[15px] md:text-[18px]"
+              className="hidden shrink-0 whitespace-nowrap text-[13px] font-extrabold text-ink transition hover:text-primary sm:block sm:text-[15px] md:text-[18px]"
             >
               {contacts.phone1}
             </a>
@@ -90,7 +90,7 @@ export default function Header({ onOpenModal }: { onOpenModal: () => void }) {
               </a>
             )}
 
-            <button type="button" onClick={onOpenModal} className="btn btn-primary hidden h-11 min-w-[172px] sm:inline-flex">
+            <button type="button" onClick={onOpenModal} className="btn btn-primary hidden h-11 min-w-[150px] sm:inline-flex">
               Оставить заявку
             </button>
 
