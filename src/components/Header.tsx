@@ -40,7 +40,7 @@ export default function Header({ onOpenModal }: { onOpenModal: () => void }) {
               alt="СимфИнвестСтрой"
               className="h-[35px] w-auto md:h-[43px]"
             />
-            <span className="flex flex-col leading-none">
+            <span className="hidden min-[400px]:flex flex-col leading-none">
               <span className="whitespace-nowrap text-[15px] font-extrabold tracking-[-0.055em] text-ink md:text-[22px]">
                 СимфИнвестСтрой
               </span>
@@ -62,7 +62,7 @@ export default function Header({ onOpenModal }: { onOpenModal: () => void }) {
           <div className="flex items-center gap-2.5 md:gap-6">
             <a
               href={`tel:${contacts.phone1Href}`}
-              className="hidden shrink-0 whitespace-nowrap text-[13px] font-extrabold text-ink transition hover:text-primary sm:block sm:text-[15px] md:text-[18px]"
+              className="shrink-0 whitespace-nowrap text-[12px] font-extrabold text-ink transition hover:text-primary sm:text-[15px] md:text-[18px]"
             >
               {contacts.phone1}
             </a>
